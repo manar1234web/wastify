@@ -1036,6 +1036,8 @@
         snapBtn: "التقاط الآن",
         closeCamBtn: "إغلاق",
         camDenied: "تعذر فتح الكاميرا — تأكدي من السماح بالوصول للكاميرا.",
+        camNoDevice: "لم يتم العثور على كاميرا متصلة بالجهاز.",
+        camNotReadable: "الكاميرا مشغولة بتطبيق آخر أو تعذر الوصول إليها.",
         predictBtn: "تصنيف الصورة",
         predictingBtn: "جاري التصنيف...",
         resetBtn: "تحليل صورة أخرى",
@@ -1123,6 +1125,8 @@
         snapBtn: "Snap Photo",
         closeCamBtn: "Close",
         camDenied: "Could not start camera — please allow camera permission.",
+        camNoDevice: "No camera device was found on this device.",
+        camNotReadable: "Camera is in use by another app or could not be read.",
         predictBtn: "Classify Image",
         predictingBtn: "Classifying...",
         resetBtn: "Analyze Another Image",
@@ -1222,9 +1226,11 @@
       return langVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
     }
 
-    function speakText(text) {
+    function speakText(text, saveForRepeat = true) {
       if (!text) return;
-      lastAnnouncement = text;
+      if (saveForRepeat) {
+        lastAnnouncement = text;
+      }
 
       if (!("speechSynthesis" in window)) return;
 
@@ -1277,12 +1283,24 @@
       el("voiceCmdBtn").textContent = active ? t.voiceListeningBtn : t.voiceCmdBtn;
     }
 
+    function stopVoiceRecognition() {
+      if (recognition) {
+        try {
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
+          recognition.stop();
+        } catch (_) {}
+      }
+      setListeningUI(false);
+    }
+
     function handleVoiceCommand(transcript) {
       const t = TEXT[currentLang];
       const cmd = String(transcript || "").trim().toLowerCase();
 
       if (!cmd) {
-        speakText(t.voiceUnrecognized);
+        speakText(t.voiceUnrecognized, false);
         return;
       }
 
@@ -1296,11 +1314,11 @@
         cmd.includes("snap")
       ) {
         if (!cameraStream || el("cameraBox").classList.contains("hidden")) {
-          speakText(t.voiceCameraNotOpen);
+          speakText(t.voiceCameraNotOpen, false);
           return;
         }
         snapPhoto();
-        speakText(t.voicePhotoCaptured);
+        speakText(t.voicePhotoCaptured, false);
         return;
       }
 
@@ -1312,7 +1330,8 @@
         cmd.includes("capture") ||
         cmd.includes("camera")
       ) {
-        speakText(t.voiceOpeningCamera);
+        stopVoiceRecognition();
+        speakText(t.voiceOpeningCamera, false);
         openCamera();
         return;
       }
@@ -1325,10 +1344,10 @@
         cmd.includes("predict")
       ) {
         if (!selectedFile) {
-          speakText(t.voiceNoImageToPredict);
+          speakText(t.voiceNoImageToPredict, false);
           return;
         }
-        speakText(t.voiceClassifyingStarted);
+        speakText(t.voiceClassifyingStarted, false);
         predictImage();
         return;
       }
@@ -1343,7 +1362,7 @@
         cmd.includes("new")
       ) {
         resetAll();
-        speakText(t.voiceResetDone);
+        speakText(t.voiceResetDone, false);
         return;
       }
 
@@ -1357,11 +1376,11 @@
         cmd.includes("speak") ||
         cmd.includes("result")
       ) {
-        speakText(getCurrentSpokenSummary());
+        speakText(getCurrentSpokenSummary(), true);
         return;
       }
 
-      speakText(t.voiceUnrecognized);
+      speakText(t.voiceUnrecognized, false);
     }
 
     function startVoiceCommand() {
@@ -1370,12 +1389,12 @@
 
       if (!SpeechRec) {
         el("routeText").textContent = t.voiceUnsupported;
-        speakText(t.voiceUnsupported);
+        speakText(t.voiceUnsupported, false);
         return;
       }
 
-      if (isListening && recognition) {
-        recognition.stop();
+      if (isListening) {
+        stopVoiceRecognition();
         return;
       }
 
@@ -1391,18 +1410,19 @@
 
       recognition.onresult = (event) => {
         const spoken = event.results?.[0]?.[0]?.transcript || "";
+        stopVoiceRecognition();
         handleVoiceCommand(spoken);
       };
 
       recognition.onerror = () => {
-        setListeningUI(false);
+        stopVoiceRecognition();
       };
 
       recognition.onend = () => {
         setListeningUI(false);
       };
 
-      speakText(t.voicePromptSpoken);
+      speakText(t.voicePromptSpoken, false);
       recognition.start();
     }
 
@@ -1435,7 +1455,20 @@
       el("camMsg").classList.add("hidden");
     }
 
+    function getCameraErrorMessage(err) {
+      const t = TEXT[currentLang];
+      if (!err) return t.camDenied;
+      if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+        return t.camNoDevice;
+      }
+      if (err.name === "NotReadableError" || err.name === "TrackStartError") {
+        return t.camNotReadable;
+      }
+      return t.camDenied;
+    }
+
     async function openCamera() {
+      stopVoiceRecognition();
       const t = TEXT[currentLang];
       el("cameraBox").classList.remove("hidden");
       el("camMsg").classList.add("hidden");
@@ -1443,22 +1476,30 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         el("camMsg").textContent = t.camDenied;
         el("camMsg").classList.remove("hidden");
-        speakText(t.camDenied);
+        speakText(t.camDenied, false);
         return;
       }
 
       try {
         stopCamera();
         el("cameraBox").classList.remove("hidden");
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+        } catch (_) {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+        }
         el("cameraVideo").srcObject = cameraStream;
       } catch (err) {
-        el("camMsg").textContent = t.camDenied;
+        const msg = getCameraErrorMessage(err);
+        el("camMsg").textContent = msg;
         el("camMsg").classList.remove("hidden");
-        speakText(t.camDenied);
+        speakText(msg, false);
       }
     }
 
@@ -1672,11 +1713,11 @@
 
         vibrate([80, 50, 80]);
         const spoken = `${labelText(lastPrediction)}. ${el("routeText").textContent}`;
-        speakText(spoken);
+        speakText(spoken, true);
       } catch (err) {
         vibrate([140, 60, 140]);
         el("routeText").textContent = t.serverError;
-        speakText(t.serverError);
+        speakText(t.serverError, false);
       } finally {
         predicting = false;
         el("predictBtn").disabled = !selectedFile;
@@ -1698,7 +1739,7 @@
     el("fontBtn").addEventListener("click", () => {
       fontLevel = (fontLevel + 1) % FONT_LEVELS.length;
       applyFontLevel();
-      speakText(getCurrentSpokenSummary());
+      speakText(getCurrentSpokenSummary(), true);
     });
 
     el("contrastBtn").addEventListener("click", () => {
@@ -1708,7 +1749,8 @@
     });
 
     el("speakBtn").addEventListener("click", () => {
-      speakText(lastAnnouncement || getCurrentSpokenSummary());
+      stopVoiceRecognition();
+      speakText(getCurrentSpokenSummary(), true);
     });
 
     el("voiceCmdBtn").addEventListener("click", startVoiceCommand);
@@ -1752,7 +1794,7 @@
       renderResultAndRoute();
       const active = effectiveLabel();
       if (active) {
-        speakText(`${labelText(active)}. ${el("routeText").textContent}`);
+        speakText(`${labelText(active)}. ${el("routeText").textContent}`, true);
       }
     });
 
