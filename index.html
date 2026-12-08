@@ -1010,12 +1010,14 @@
         speakBtn: "🔊 نطق",
         voiceCmdBtn: "🎤 صوت",
         voiceListeningBtn: "🎤 يستمع...",
-        voicePromptSpoken: "قل أمراً مثل: صور، صنف، اقرأ، أو إعادة.",
+        voicePromptSpoken: "قل أمراً مثل: صور، لقطة، صنف، اقرأ، أو إعادة.",
         voiceOpeningCamera: "جاري فتح الكاميرا للتصوير.",
+        voiceCameraNotOpen: "افتحي الكاميرا أولاً.",
+        voicePhotoCaptured: "تم التقاط الصورة.",
         voiceNoImageToPredict: "اختر أو التقط صورة أولاً قبل طلب التصنيف.",
         voiceClassifyingStarted: "جاري تصنيف الصورة.",
         voiceResetDone: "تمت إعادة التهيئة لصورة جديدة.",
-        voiceUnrecognized: "لم أفهم الأمر. قل صور أو صنف أو اقرأ أو إعادة.",
+        voiceUnrecognized: "لم أفهم الأمر. قل صور أو لقطة أو صنف أو اقرأ أو إعادة.",
         voiceUnsupported: "الأوامر الصوتية غير مدعومة في هذا المتصفح.",
         navHome: "الرئيسية",
         navGuides: "طريقة الفرز والنصائح",
@@ -1095,12 +1097,14 @@
         speakBtn: "🔊 Speak",
         voiceCmdBtn: "🎤 Voice",
         voiceListeningBtn: "🎤 Listening...",
-        voicePromptSpoken: "Say a command like: photo, classify, read, or reset.",
+        voicePromptSpoken: "Say a command like: photo, snap, classify, read, or reset.",
         voiceOpeningCamera: "Opening the camera to capture a photo.",
+        voiceCameraNotOpen: "Open the camera first.",
+        voicePhotoCaptured: "Photo captured.",
         voiceNoImageToPredict: "Upload or capture a photo first before classifying.",
         voiceClassifyingStarted: "Classifying the image.",
         voiceResetDone: "Reset complete for a new image.",
-        voiceUnrecognized: "Command not recognized. Say photo, classify, read, or reset.",
+        voiceUnrecognized: "Command not recognized. Say photo, snap, classify, read, or reset.",
         voiceUnsupported: "Voice commands are not supported in this browser.",
         navHome: "Home",
         navGuides: "Sorting & Tips",
@@ -1283,11 +1287,28 @@
       }
 
       if (
+        cmd.includes("لقطة") ||
+        cmd.includes("لقطه") ||
+        cmd.includes("التقط الصورة") ||
+        cmd.includes("التقط اللقطة") ||
+        cmd.includes("خذي صورة") ||
+        cmd.includes("take photo") ||
+        cmd.includes("snap")
+      ) {
+        if (!cameraStream || el("cameraBox").classList.contains("hidden")) {
+          speakText(t.voiceCameraNotOpen);
+          return;
+        }
+        snapPhoto();
+        speakText(t.voicePhotoCaptured);
+        return;
+      }
+
+      if (
         cmd.includes("صور") ||
         cmd.includes("التقط") ||
         cmd.includes("كاميرا") ||
         cmd.includes("photo") ||
-        cmd.includes("snap") ||
         cmd.includes("capture") ||
         cmd.includes("camera")
       ) {
