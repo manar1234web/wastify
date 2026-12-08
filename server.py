@@ -1,4 +1,4 @@
-﻿from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 from PIL import Image
 import numpy as np
@@ -35,12 +35,12 @@ def extract_features(im: Image.Image) -> np.ndarray:
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    if "image" not in request.files:
+    file = request.files.get("image") or request.files.get("file")
+    if file is None:
         return jsonify({"error": "No image received"}), 400
     if model is None:
         return jsonify({"error": "Model file (.joblib) not found"}), 500
 
-    file = request.files["image"]
     with Image.open(file.stream) as im:
         feats = extract_features(im).reshape(1, -1)
 
