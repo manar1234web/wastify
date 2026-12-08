@@ -24,6 +24,7 @@
       --green-soft: #A5D6A7;
       --border: #DCE6DE;
       --shadow: 0 6px 22px rgba(27, 94, 63, 0.05);
+      --font-scale: 1;
     }
 
     body.dark {
@@ -40,6 +41,27 @@
       --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
     }
 
+    body.high-contrast {
+      --border: currentColor;
+      --shadow: none;
+    }
+
+    body.high-contrast:not(.dark) {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F8E9;
+      --text: #111111;
+      --muted: #1F2937;
+    }
+
+    body.high-contrast.dark {
+      --bg: #0B0F17;
+      --surface: #111827;
+      --surface-soft: #1F2937;
+      --text: #FFFFFF;
+      --muted: #FDE047;
+    }
+
     html {
       scroll-behavior: smooth;
     }
@@ -48,8 +70,18 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
+      font-size: calc(16px * var(--font-scale));
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible,
+    label:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px;
     }
 
     .topbar {
@@ -67,7 +99,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
@@ -75,7 +108,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: calc(0.95rem * var(--font-scale));
       color: var(--green-2);
     }
 
@@ -98,7 +131,7 @@
       display: flex;
       align-items: center;
       gap: 22px;
-      font-size: 0.84rem;
+      font-size: calc(0.84rem * var(--font-scale));
     }
 
     .nav-links a {
@@ -114,6 +147,7 @@
     .topbar-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 7px;
     }
 
@@ -123,13 +157,15 @@
       color: var(--text);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: calc(0.76rem * var(--font-scale));
       font-weight: 600;
       cursor: pointer;
     }
 
-    .pill-btn:hover {
+    .pill-btn:hover,
+    .pill-btn[aria-pressed="true"] {
       border-color: var(--green);
+      background: var(--surface-soft);
     }
 
     .container {
@@ -145,7 +181,7 @@
 
     .hero h1 {
       margin: 0 0 8px;
-      font-size: 2.15rem;
+      font-size: calc(2.15rem * var(--font-scale));
       font-weight: 700;
       color: var(--green-2);
       letter-spacing: -0.01em;
@@ -159,7 +195,7 @@
       margin: 0 auto;
       max-width: 520px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: calc(0.9rem * var(--font-scale));
     }
 
     .banner {
@@ -183,7 +219,7 @@
 
     .banner-chip {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: calc(0.72rem * var(--font-scale));
       font-weight: 600;
       background: rgba(255, 255, 255, 0.16);
       padding: 3px 11px;
@@ -198,13 +234,13 @@
 
     .banner h2 {
       margin: 0 0 4px;
-      font-size: 1.38rem;
+      font-size: calc(1.38rem * var(--font-scale));
       font-weight: 700;
     }
 
     .banner p {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: calc(0.85rem * var(--font-scale));
       opacity: 0.92;
     }
 
@@ -246,13 +282,13 @@
 
     .card h3 {
       margin: 0;
-      font-size: 1rem;
+      font-size: calc(1rem * var(--font-scale));
       font-weight: 700;
     }
 
     .card-sub {
       margin: 2px 0 0;
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -300,12 +336,12 @@
     }
 
     .dropzone strong {
-      font-size: 0.86rem;
+      font-size: calc(0.86rem * var(--font-scale));
       font-weight: 700;
     }
 
     .dropzone span {
-      font-size: 0.74rem;
+      font-size: calc(0.74rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -313,7 +349,7 @@
       position: relative;
       text-align: center;
       margin: 12px 0;
-      font-size: 0.74rem;
+      font-size: calc(0.74rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -341,7 +377,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: calc(0.82rem * var(--font-scale));
       font-weight: 600;
       cursor: pointer;
     }
@@ -376,7 +412,7 @@
       flex: 1;
       padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -399,7 +435,7 @@
 
     .cam-msg {
       margin-top: 6px;
-      font-size: 0.74rem;
+      font-size: calc(0.74rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -416,7 +452,7 @@
       border: none;
       background: var(--green);
       color: #FFFFFF;
-      font-size: 0.86rem;
+      font-size: calc(0.86rem * var(--font-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -440,7 +476,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: calc(0.82rem * var(--font-scale));
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -466,7 +502,7 @@
     .preview-empty {
       text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: calc(0.82rem * var(--font-scale));
     }
 
     .preview-empty span {
@@ -519,18 +555,18 @@
 
     .result-strip small {
       display: block;
-      font-size: 0.72rem;
+      font-size: calc(0.72rem * var(--font-scale));
       opacity: 0.85;
     }
 
     .result-strip strong {
-      font-size: 0.92rem;
+      font-size: calc(0.95rem * var(--font-scale));
       font-weight: 700;
     }
 
     .tag-pill {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: calc(0.72rem * var(--font-scale));
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--surface);
@@ -548,14 +584,14 @@
 
     .field-panel label {
       display: block;
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
       font-weight: 700;
       margin-bottom: 2px;
     }
 
     .field-hint {
       display: block;
-      font-size: 0.72rem;
+      font-size: calc(0.72rem * var(--font-scale));
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -567,7 +603,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
     }
 
     .route-panel {
@@ -579,7 +615,7 @@
 
     .route-panel strong {
       display: block;
-      font-size: 0.84rem;
+      font-size: calc(0.84rem * var(--font-scale));
       font-weight: 700;
       margin-bottom: 4px;
       color: var(--green-2);
@@ -591,7 +627,7 @@
 
     .route-panel p {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
       color: var(--text);
     }
 
@@ -613,13 +649,13 @@
 
     .active-category-banner strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: calc(0.88rem * var(--font-scale));
       font-weight: 700;
     }
 
     .active-category-banner small {
       display: block;
-      font-size: 0.74rem;
+      font-size: calc(0.74rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -630,7 +666,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
     }
 
     .tips-list li {
@@ -644,7 +680,7 @@
       border: none;
       background: transparent;
       color: var(--green);
-      font-size: 0.78rem;
+      font-size: calc(0.78rem * var(--font-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -673,11 +709,11 @@
 
     .history-empty strong {
       display: block;
-      font-size: 0.82rem;
+      font-size: calc(0.82rem * var(--font-scale));
     }
 
     .history-empty small {
-      font-size: 0.72rem;
+      font-size: calc(0.72rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -701,7 +737,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: calc(0.78rem * var(--font-scale));
     }
 
     .faq-wrap {
@@ -713,7 +749,7 @@
       display: inline-block;
       background: var(--surface-soft);
       color: var(--green-2);
-      font-size: 0.74rem;
+      font-size: calc(0.74rem * var(--font-scale));
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
@@ -726,7 +762,7 @@
 
     .faq-wrap h2 {
       margin: 4px 0 16px;
-      font-size: 1.38rem;
+      font-size: calc(1.38rem * var(--font-scale));
       font-weight: 700;
     }
 
@@ -747,13 +783,13 @@
 
     .faq-box summary {
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: calc(0.86rem * var(--font-scale));
       font-weight: 700;
     }
 
     .faq-box p {
       margin: 8px 0 0;
-      font-size: 0.8rem;
+      font-size: calc(0.8rem * var(--font-scale));
       color: var(--muted);
     }
 
@@ -769,7 +805,7 @@
         display: none;
       }
       .hero h1 {
-        font-size: 1.65rem;
+        font-size: calc(1.65rem * var(--font-scale));
       }
     }
   </style>
@@ -778,19 +814,23 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge">♻️</span>
+        <span class="brand-badge" aria-hidden="true">♻️</span>
         <span>Wastify</span>
       </div>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="#workspace" id="navHome">الرئيسية</a>
         <a href="#guides" id="navGuides">طريقة الفرز والنصائح</a>
         <a href="#faq" id="navFaq">الأسئلة الشائعة</a>
       </nav>
 
-      <div class="topbar-actions">
+      <div class="topbar-actions" role="group" aria-label="خيارات اللغة والمظهر وتسهيل الوصول">
         <button type="button" class="pill-btn" id="langBtn">English</button>
-        <button type="button" class="pill-btn" id="themeBtn">وضع داكن</button>
+        <button type="button" class="pill-btn" id="themeBtn" aria-pressed="false">وضع داكن</button>
+        <button type="button" class="pill-btn" id="fontBtn" aria-pressed="false">A عادي</button>
+        <button type="button" class="pill-btn" id="contrastBtn" aria-pressed="false">تباين إضافي</button>
+        <button type="button" class="pill-btn" id="speakBtn">🔊 نطق</button>
+        <button type="button" class="pill-btn" id="voiceCmdBtn" aria-pressed="false">🎤 صوت</button>
       </div>
     </div>
   </header>
@@ -807,21 +847,21 @@
         <h2 id="bannerTitle">معاً.. لبيئة أنظف</h2>
         <p id="bannerDesc">كل قطعة تضعها في مكانها الصحيح تمنح بيئتنا فرصة لحياة جديدة.</p>
       </div>
-      <div class="banner-orb">🌱</div>
+      <div class="banner-orb" aria-hidden="true">🌱</div>
     </section>
 
-    <section id="workspace" class="grid-2">
+    <section id="workspace" class="grid-2" aria-label="منطقة تصنيف النفايات">
       <div class="card">
         <div class="card-top">
           <div>
             <h3 id="inputTitle">إدخال الصورة</h3>
             <p class="card-sub" id="inputSubtitle">ارفع صورة أو التقطها مباشرة</p>
           </div>
-          <div class="head-icon">⬆️</div>
+          <div class="head-icon" aria-hidden="true">⬆️</div>
         </div>
 
-        <label for="imageInput" class="dropzone" id="dropzone">
-          <div class="dz-icon">🖼️</div>
+        <label for="imageInput" class="dropzone" id="dropzone" tabindex="0">
+          <div class="dz-icon" aria-hidden="true">🖼️</div>
           <strong id="dropMain">اسحب الصورة هنا أو اضغط للرفع</strong>
           <span id="dropHint">PNG, JPG, WEBP • حتى 10 ميجابايت</span>
           <input type="file" id="imageInput" accept="image/*" hidden />
@@ -837,7 +877,7 @@
             <button type="button" class="cam-snap-btn" id="snapBtn">التقاط الآن</button>
             <button type="button" class="cam-close-btn" id="closeCamBtn">إغلاق</button>
           </div>
-          <div id="camMsg" class="cam-msg hidden"></div>
+          <div id="camMsg" class="cam-msg hidden" role="status" aria-live="polite"></div>
         </div>
 
         <div class="action-row">
@@ -852,18 +892,18 @@
             <h3 id="previewTitle">معاينة الصورة والنتيجة</h3>
             <p class="card-sub" id="previewSubtitle">تأكد من وضوح الصورة واعرف ماذا تفعل بها</p>
           </div>
-          <div class="head-icon">✨</div>
+          <div class="head-icon" aria-hidden="true">✨</div>
         </div>
 
         <div class="preview-frame">
           <div class="preview-empty" id="previewPlaceholder">
-            <span>🖼️</span>
+            <span aria-hidden="true">🖼️</span>
             <p id="previewEmpty">ستظهر معاينة الصورة هنا بحجم واضح</p>
           </div>
-          <img id="previewImg" class="hidden" alt="معاينة الصورة" />
+          <img id="previewImg" class="hidden" alt="معاينة صورة النفايات" />
         </div>
 
-        <div id="resultStrip" class="result-strip hidden">
+        <div id="resultStrip" class="result-strip hidden" aria-live="polite" aria-atomic="true">
           <div>
             <small id="resultCaption">نوع المادة المصنّفة</small>
             <strong id="resultType">—</strong>
@@ -881,14 +921,14 @@
           </select>
         </div>
 
-        <div class="route-panel">
+        <div class="route-panel" aria-live="polite">
           <strong id="routeTitle">ماذا تفعل بهذه المادة؟</strong>
           <p id="routeText">ارفع صورة أو التقطها لتظهر لك الخطوات العملية للتعامل معها.</p>
         </div>
       </div>
     </section>
 
-    <section id="guides" class="grid-2">
+    <section id="guides" class="grid-2" aria-label="نصائح الفرز وسجل الجلسة">
       <div class="card">
         <div class="card-top">
           <div>
@@ -898,7 +938,7 @@
         </div>
 
         <div id="activeCategoryBox" class="active-category-banner hidden">
-          <span class="cat-ico" id="activeCategoryIcon">♻️</span>
+          <span class="cat-ico" id="activeCategoryIcon" aria-hidden="true">♻️</span>
           <div>
             <strong id="activeCategoryName">—</strong>
             <small id="activeCategoryHint">—</small>
@@ -920,16 +960,16 @@
         </div>
 
         <div id="historyEmpty" class="history-empty">
-          <div class="h-ico">🗑️</div>
+          <div class="h-ico" aria-hidden="true">🗑️</div>
           <strong id="historyEmptyTitle">لا توجد عمليات بعد</strong>
           <small id="historyEmptyDesc">ابدأ برفع أو التقاط أول صورة</small>
         </div>
 
-        <ul id="historyList" class="history-items hidden"></ul>
+        <ul id="historyList" class="history-items hidden" aria-live="polite"></ul>
       </div>
     </section>
 
-    <section id="faq" class="faq-wrap">
+    <section id="faq" class="faq-wrap" aria-labelledby="faqTitle">
       <span class="faq-caption" id="faqBadge">معلومات تهمك</span>
       <h2 id="faqTitle">الأسئلة الشائعة</h2>
 
@@ -941,7 +981,7 @@
 
         <details class="faq-box">
           <summary id="q2">كيف يتم تصنيف الصورة؟</summary>
-          <p id="a2">تُرسل الصورة إلى السيرفر المحلي (server.py) ليحللها النموذج المدرّب ويحدد الفئة وخطوات التعامل المناسبة.</p>
+          <p id="a2">تُرسل الصورة إلى السيرفر ليحللها النموذج المدرّب ويحدد الفئة وخطوات التعامل المناسبة.</p>
         </details>
 
         <details class="faq-box">
@@ -953,13 +993,30 @@
   </main>
 
   <script>
-   const API_URL = "https://wastify-x6h1.onrender.com/predict";
+    const API_URL = "https://wastify-x6h1.onrender.com/predict";
+
+    const FONT_LEVELS = [
+      { scale: "1", arLabel: "A عادي", enLabel: "A Normal" },
+      { scale: "1.18", arLabel: "A+ متوسط", enLabel: "A+ Medium" },
+      { scale: "1.36", arLabel: "A++ كبير", enLabel: "A++ Large" }
+    ];
 
     const TEXT = {
       ar: {
         langBtn: "English",
         themeDark: "وضع داكن",
         themeLight: "وضع فاتح",
+        contrastBtn: "تباين إضافي",
+        speakBtn: "🔊 نطق",
+        voiceCmdBtn: "🎤 صوت",
+        voiceListeningBtn: "🎤 يستمع...",
+        voicePromptSpoken: "قل أمراً مثل: صور، صنف، اقرأ، أو إعادة.",
+        voiceOpeningCamera: "جاري فتح الكاميرا للتصوير.",
+        voiceNoImageToPredict: "اختر أو التقط صورة أولاً قبل طلب التصنيف.",
+        voiceClassifyingStarted: "جاري تصنيف الصورة.",
+        voiceResetDone: "تمت إعادة التهيئة لصورة جديدة.",
+        voiceUnrecognized: "لم أفهم الأمر. قل صور أو صنف أو اقرأ أو إعادة.",
+        voiceUnsupported: "الأوامر الصوتية غير مدعومة في هذا المتصفح.",
         navHome: "الرئيسية",
         navGuides: "طريقة الفرز والنصائح",
         navFaq: "الأسئلة الشائعة",
@@ -976,7 +1033,7 @@
         captureBtn: "📷 التقاط صورة",
         snapBtn: "التقاط الآن",
         closeCamBtn: "إغلاق",
-        camDenied: "تعذر فتح الكاميرا — تأكدي من السماح بالوصول للكاميرا أو فتح الصفحة عبر localhost.",
+        camDenied: "تعذر فتح الكاميرا — تأكدي من السماح بالوصول للكاميرا.",
         predictBtn: "تصنيف الصورة",
         predictingBtn: "جاري التصنيف...",
         resetBtn: "تحليل صورة أخرى",
@@ -1024,15 +1081,27 @@
         q1: "ما أنواع النفايات التي يمكن للتطبيق التعرف عليها؟",
         a1: "يصنف التطبيق المواد إلى فئتين رئيسيتين: قابلة لإعادة التدوير (مثل البلاستيك والورق والمعادن والزجاج) ونفايات عضوية (مثل بقايا الطعام والمواد العضوية).",
         q2: "كيف يتم تصنيف الصورة؟",
-        a2: "تُرسل الصورة إلى السيرفر المحلي (server.py) ليحللها النموذج المدرّب ويحدد الفئة وخطوات التعامل المناسبة.",
+        a2: "تُرسل الصورة إلى السيرفر ليحللها النموذج المدرّب ويحدد الفئة وخطوات التعامل المناسبة.",
         q3: "ماذا أفعل إذا كان التصنيف غير دقيق؟",
         a3: "يمكنك تغيير التصنيف من القائمة لتحديث خطوات التعامل والنصائح فوراً حسب الفئة الصحيحة.",
-        serverError: "تعذّر الاتصال بـ server.py على http://127.0.0.1:5000 — تأكدي أنه شغال."
+        serverError: "تعذّر الاتصال بالسيرفر — تأكدي من أنه يعمل وجاهز.",
+        missingVoiceEn: "English speech voice is not available on this browser or device."
       },
       en: {
         langBtn: "العربية",
         themeDark: "Dark Mode",
         themeLight: "Light Mode",
+        contrastBtn: "Extra Contrast",
+        speakBtn: "🔊 Speak",
+        voiceCmdBtn: "🎤 Voice",
+        voiceListeningBtn: "🎤 Listening...",
+        voicePromptSpoken: "Say a command like: photo, classify, read, or reset.",
+        voiceOpeningCamera: "Opening the camera to capture a photo.",
+        voiceNoImageToPredict: "Upload or capture a photo first before classifying.",
+        voiceClassifyingStarted: "Classifying the image.",
+        voiceResetDone: "Reset complete for a new image.",
+        voiceUnrecognized: "Command not recognized. Say photo, classify, read, or reset.",
+        voiceUnsupported: "Voice commands are not supported in this browser.",
         navHome: "Home",
         navGuides: "Sorting & Tips",
         navFaq: "FAQ",
@@ -1049,7 +1118,7 @@
         captureBtn: "📷 Capture Photo",
         snapBtn: "Snap Photo",
         closeCamBtn: "Close",
-        camDenied: "Could not start camera — allow camera permission or open via localhost.",
+        camDenied: "Could not start camera — please allow camera permission.",
         predictBtn: "Classify Image",
         predictingBtn: "Classifying...",
         resetBtn: "Analyze Another Image",
@@ -1097,22 +1166,243 @@
         q1: "What waste categories can the app recognize?",
         a1: "It classifies items into two main categories: Recyclable (plastic, paper, metal, glass) and Organic Waste (food scraps and organic matter).",
         q2: "How is an image classified?",
-        a2: "The image is sent to your local server (server.py) where the trained model predicts the category and handling steps.",
+        a2: "The image is sent to the server where the trained model predicts the category and handling steps.",
         q3: "What if the prediction looks inaccurate?",
         a3: "Change the category in the dropdown to update handling steps and tips immediately.",
-        serverError: "Could not reach server.py at http://127.0.0.1:5000 — make sure it is running."
+        serverError: "Could not reach the server — make sure it is running.",
+        missingVoiceEn: "English speech voice is not available on this browser or device."
       }
     };
 
     let currentLang = "ar";
+    let fontLevel = 0;
+    let extraContrast = false;
     let selectedFile = null;
     let lastPrediction = null;
     let predicting = false;
     let cameraStream = null;
+    let lastAnnouncement = "";
+    let recognition = null;
+    let isListening = false;
     const sessionHistory = [];
 
     const el = (id) => document.getElementById(id);
     const overrideSelect = el("overrideSelect");
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+      }
+    }
+
+    function applyFontLevel() {
+      const level = FONT_LEVELS[fontLevel];
+      document.documentElement.style.setProperty("--font-scale", level.scale);
+      el("fontBtn").textContent = currentLang === "ar" ? level.arLabel : level.enLabel;
+      el("fontBtn").setAttribute("aria-pressed", String(fontLevel > 0));
+    }
+
+    function pickBestVoice(voices, langPrefix) {
+      const langVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
+      if (!langVoices.length) return null;
+
+      const scoreVoice = (v) => {
+        const name = (v.name || "").toLowerCase();
+        let score = 0;
+        if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 40;
+        if (name.includes("google") || name.includes("microsoft") || name.includes("siri")) score += 25;
+        if (v.localService === false) score += 10;
+        return score;
+      };
+
+      return langVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      lastAnnouncement = text;
+
+      if (!("speechSynthesis" in window)) return;
+
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices();
+      const targetPrefix = currentLang === "ar" ? "ar" : "en";
+      const matchedVoice = pickBestVoice(voices, targetPrefix);
+
+      if (!matchedVoice && currentLang === "en") {
+        el("routeText").textContent = TEXT.en.missingVoiceEn;
+        return;
+      }
+
+      const chunks = text
+        .split(/([.!?؟،\n]+)/)
+        .reduce((acc, part, idx, arr) => {
+          if (idx % 2 === 0) {
+            const combined = (part + (arr[idx + 1] || "")).trim();
+            if (combined) acc.push(combined);
+          }
+          return acc;
+        }, []);
+
+      const queue = chunks.length ? chunks : [text.trim()];
+
+      queue.forEach((chunk) => {
+        const utterance = new SpeechSynthesisUtterance(chunk);
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+          utterance.lang = matchedVoice.lang;
+        } else {
+          utterance.lang = currentLang === "ar" ? "ar-SA" : "en-US";
+        }
+        utterance.rate = 0.98;
+        utterance.pitch = 1.02;
+        window.speechSynthesis.speak(utterance);
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    function setListeningUI(active) {
+      isListening = active;
+      const t = TEXT[currentLang];
+      el("voiceCmdBtn").setAttribute("aria-pressed", String(active));
+      el("voiceCmdBtn").textContent = active ? t.voiceListeningBtn : t.voiceCmdBtn;
+    }
+
+    function handleVoiceCommand(transcript) {
+      const t = TEXT[currentLang];
+      const cmd = String(transcript || "").trim().toLowerCase();
+
+      if (!cmd) {
+        speakText(t.voiceUnrecognized);
+        return;
+      }
+
+      if (
+        cmd.includes("صور") ||
+        cmd.includes("التقط") ||
+        cmd.includes("كاميرا") ||
+        cmd.includes("photo") ||
+        cmd.includes("snap") ||
+        cmd.includes("capture") ||
+        cmd.includes("camera")
+      ) {
+        speakText(t.voiceOpeningCamera);
+        openCamera();
+        return;
+      }
+
+      if (
+        cmd.includes("صنف") ||
+        cmd.includes("تصنيف") ||
+        cmd.includes("حلل") ||
+        cmd.includes("classify") ||
+        cmd.includes("predict")
+      ) {
+        if (!selectedFile) {
+          speakText(t.voiceNoImageToPredict);
+          return;
+        }
+        speakText(t.voiceClassifyingStarted);
+        predictImage();
+        return;
+      }
+
+      if (
+        cmd.includes("جديد") ||
+        cmd.includes("إعادة") ||
+        cmd.includes("اعاده") ||
+        cmd.includes("صورة أخرى") ||
+        cmd.includes("صوره اخرى") ||
+        cmd.includes("reset") ||
+        cmd.includes("new")
+      ) {
+        resetAll();
+        speakText(t.voiceResetDone);
+        return;
+      }
+
+      if (
+        cmd.includes("اقرأ") ||
+        cmd.includes("اقرا") ||
+        cmd.includes("انطق") ||
+        cmd.includes("نتيجة") ||
+        cmd.includes("نتيجه") ||
+        cmd.includes("read") ||
+        cmd.includes("speak") ||
+        cmd.includes("result")
+      ) {
+        speakText(getCurrentSpokenSummary());
+        return;
+      }
+
+      speakText(t.voiceUnrecognized);
+    }
+
+    function startVoiceCommand() {
+      const t = TEXT[currentLang];
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRec) {
+        el("routeText").textContent = t.voiceUnsupported;
+        speakText(t.voiceUnsupported);
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = currentLang === "ar" ? "ar-SA" : "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        setListeningUI(true);
+        vibrate(40);
+      };
+
+      recognition.onresult = (event) => {
+        const spoken = event.results?.[0]?.[0]?.transcript || "";
+        handleVoiceCommand(spoken);
+      };
+
+      recognition.onerror = () => {
+        setListeningUI(false);
+      };
+
+      recognition.onend = () => {
+        setListeningUI(false);
+      };
+
+      speakText(t.voicePromptSpoken);
+      recognition.start();
+    }
+
+    function labelText(cls) {
+      const t = TEXT[currentLang];
+      return cls === "Organic" ? t.organicText : t.recyclableText;
+    }
+
+    function effectiveLabel() {
+      const choice = overrideSelect.value;
+      if (choice === "Recyclable" || choice === "Organic") return choice;
+      return lastPrediction;
+    }
+
+    function getCurrentSpokenSummary() {
+      const active = effectiveLabel();
+      if (active) {
+        return `${labelText(active)}. ${el("routeText").textContent}`;
+      }
+      return `${el("heroTitle").textContent}. ${el("routeText").textContent}`;
+    }
 
     function stopCamera() {
       if (cameraStream) {
@@ -1132,6 +1422,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         el("camMsg").textContent = t.camDenied;
         el("camMsg").classList.remove("hidden");
+        speakText(t.camDenied);
         return;
       }
 
@@ -1143,9 +1434,10 @@
           audio: false
         });
         el("cameraVideo").srcObject = cameraStream;
-      } catch (_) {
+      } catch (err) {
         el("camMsg").textContent = t.camDenied;
         el("camMsg").classList.remove("hidden");
+        speakText(t.camDenied);
       }
     }
 
@@ -1160,119 +1452,150 @@
 
       canvas.toBlob((blob) => {
         if (!blob) return;
-        const file = new File([blob], `wastify-capture-${Date.now()}.jpg`, { type: "image/jpeg" });
-        setSelectedImage(file);
+        const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
         stopCamera();
+        setSelectedFile(file);
       }, "image/jpeg", 0.92);
     }
 
-    function getActiveCategory() {
-      if (overrideSelect.value === "Recyclable" || overrideSelect.value === "Organic") {
-        return overrideSelect.value;
-      }
-      return lastPrediction;
-    }
-
-    function renderActiveView() {
+    function renderGuides() {
       const t = TEXT[currentLang];
-      const active = getActiveCategory();
-      const strip = el("resultStrip");
-      const catBox = el("activeCategoryBox");
-      const tipsList = el("tipsList");
+      const active = effectiveLabel();
+      const box = el("activeCategoryBox");
+      const list = el("tipsList");
 
       if (!active) {
-        strip.classList.add("hidden");
-        strip.classList.remove("recyclable", "organic");
-        catBox.classList.add("hidden");
+        box.classList.add("hidden");
         el("tipsSub").textContent = t.tipsSubIdle;
-        el("routeText").textContent = selectedFile ? t.routeSelected : t.routeDefault;
-        tipsList.innerHTML = t.tipsIdle.map((tip) => `<li>${tip}</li>`).join("");
+        list.innerHTML = t.tipsIdle.map((item) => `<li>${item}</li>`).join("");
         return;
       }
 
+      box.classList.remove("hidden");
       const isRecyclable = active === "Recyclable";
-      const label = isRecyclable ? t.recyclableText : t.organicText;
-
-      strip.classList.remove("hidden", "recyclable", "organic");
-      strip.classList.add(isRecyclable ? "recyclable" : "organic");
-      el("resultType").textContent = label;
-      el("resultCode").textContent = active;
-
-      el("routeText").textContent = isRecyclable ? t.routeRecyclable : t.routeOrganic;
-
-      catBox.classList.remove("hidden");
-      el("activeCategoryIcon").textContent = isRecyclable ? "♻️" : "🌿";
-      el("activeCategoryName").textContent = label;
+      el("activeCategoryIcon").textContent = isRecyclable ? "♻️" : "🌱";
+      el("activeCategoryName").textContent = labelText(active);
       el("activeCategoryHint").textContent = isRecyclable ? t.recyclableHint : t.organicHint;
       el("tipsSub").textContent = isRecyclable ? t.tipsSubRecyclable : t.tipsSubOrganic;
 
       const tips = isRecyclable ? t.tipsRecyclable : t.tipsOrganic;
-      tipsList.innerHTML = tips.map((tip) => `<li>${tip}</li>`).join("");
+      list.innerHTML = tips.map((item) => `<li>${item}</li>`).join("");
+    }
+
+    function renderResultAndRoute() {
+      const t = TEXT[currentLang];
+      const strip = el("resultStrip");
+      const active = effectiveLabel();
+
+      if (!lastPrediction) {
+        el("overrideSub").textContent = t.overrideSubIdle;
+      } else {
+        el("overrideSub").textContent = t.overrideSubPrefix + labelText(lastPrediction);
+      }
+
+      if (!active) {
+        strip.classList.add("hidden");
+        strip.classList.remove("recyclable", "organic");
+        el("routeText").textContent = selectedFile ? t.routeSelected : t.routeDefault;
+        renderGuides();
+        return;
+      }
+
+      const isRecyclable = active === "Recyclable";
+      strip.classList.remove("hidden", "recyclable", "organic");
+      strip.classList.add(isRecyclable ? "recyclable" : "organic");
+      el("resultType").textContent = `${isRecyclable ? "♻️" : "🌱"} ${labelText(active)}`;
+      el("resultCode").textContent = overrideSelect.value === "auto" ? active : `${active} (Manual)`;
+      el("routeText").textContent = isRecyclable ? t.routeRecyclable : t.routeOrganic;
+
+      renderGuides();
     }
 
     function renderHistory() {
-      const t = TEXT[currentLang];
-      const emptyBox = el("historyEmpty");
+      const empty = el("historyEmpty");
       const list = el("historyList");
 
       if (!sessionHistory.length) {
-        emptyBox.classList.remove("hidden");
+        empty.classList.remove("hidden");
         list.classList.add("hidden");
         list.innerHTML = "";
         return;
       }
 
-      emptyBox.classList.add("hidden");
+      empty.classList.add("hidden");
       list.classList.remove("hidden");
       list.innerHTML = sessionHistory
         .map((item) => {
-          const catLabel = item.category === "Recyclable" ? t.recyclableText : t.organicText;
-          return `<li><span>${item.name}</span><strong>${catLabel}</strong></li>`;
+          const ico = item.cls === "Organic" ? "🌱" : "♻️";
+          return `<li><span>${ico} <strong>${labelText(item.cls)}</strong></span><span>${item.time}</span></li>`;
         })
         .join("");
     }
 
-    function applyLang(lang) {
-      currentLang = lang;
-      const t = TEXT[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    function applyLanguage() {
+      const t = TEXT[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
 
       el("langBtn").textContent = t.langBtn;
       el("themeBtn").textContent = document.body.classList.contains("dark") ? t.themeLight : t.themeDark;
+      applyFontLevel();
+      el("contrastBtn").textContent = t.contrastBtn;
+      el("speakBtn").textContent = t.speakBtn;
+      el("voiceCmdBtn").textContent = isListening ? t.voiceListeningBtn : t.voiceCmdBtn;
 
-      const ids = [
-        "navHome", "navGuides", "navFaq",
-        "heroTitle", "heroSubtitle",
-        "bannerTag", "bannerTitle", "bannerDesc",
-        "inputTitle", "inputSubtitle", "dropMain", "dropHint", "orText",
-        "captureBtn", "snapBtn", "closeCamBtn", "resetBtn",
-        "previewTitle", "previewSubtitle", "previewEmpty",
-        "resultCaption", "overrideLabel",
-        "optAuto", "optRecyclable", "optOrganic",
-        "routeTitle", "tipsTitle",
-        "historyTitle", "historySub", "historyEmptyTitle", "historyEmptyDesc",
-        "faqBadge", "faqTitle", "q1", "a1", "q2", "a2", "q3", "a3"
-      ];
-      ids.forEach((id) => {
-        if (el(id) && t[id]) el(id).textContent = t[id];
-      });
-
-      el("clearHistoryBtn").textContent = t.clearBtn;
+      el("navHome").textContent = t.navHome;
+      el("navGuides").textContent = t.navGuides;
+      el("navFaq").textContent = t.navFaq;
+      el("heroTitle").textContent = t.heroTitle;
+      el("heroSubtitle").textContent = t.heroSubtitle;
+      el("bannerTag").textContent = t.bannerTag;
+      el("bannerTitle").textContent = t.bannerTitle;
+      el("bannerDesc").textContent = t.bannerDesc;
+      el("inputTitle").textContent = t.inputTitle;
+      el("inputSubtitle").textContent = t.inputSubtitle;
+      el("dropMain").textContent = t.dropMain;
+      el("dropHint").textContent = t.dropHint;
+      el("orText").textContent = t.orText;
+      el("captureBtn").textContent = t.captureBtn;
+      el("snapBtn").textContent = t.snapBtn;
+      el("closeCamBtn").textContent = t.closeCamBtn;
       el("predictBtn").textContent = predicting ? t.predictingBtn : t.predictBtn;
-      el("overrideSub").textContent = lastPrediction
-        ? t.overrideSubPrefix + (lastPrediction === "Recyclable" ? t.recyclableText : t.organicText)
-        : t.overrideSubIdle;
+      el("resetBtn").textContent = t.resetBtn;
+      el("previewTitle").textContent = t.previewTitle;
+      el("previewSubtitle").textContent = t.previewSubtitle;
+      el("previewEmpty").textContent = t.previewEmpty;
+      el("resultCaption").textContent = t.resultCaption;
+      el("overrideLabel").textContent = t.overrideLabel;
+      el("optAuto").textContent = t.optAuto;
+      el("optRecyclable").textContent = t.optRecyclable;
+      el("optOrganic").textContent = t.optOrganic;
+      el("routeTitle").textContent = t.routeTitle;
+      el("tipsTitle").textContent = t.tipsTitle;
+      el("historyTitle").textContent = t.historyTitle;
+      el("historySub").textContent = t.historySub;
+      el("clearHistoryBtn").textContent = t.clearBtn;
+      el("historyEmptyTitle").textContent = t.historyEmptyTitle;
+      el("historyEmptyDesc").textContent = t.historyEmptyDesc;
+      el("faqBadge").textContent = t.faqBadge;
+      el("faqTitle").textContent = t.faqTitle;
+      el("q1").textContent = t.q1;
+      el("a1").textContent = t.a1;
+      el("q2").textContent = t.q2;
+      el("a2").textContent = t.a2;
+      el("q3").textContent = t.q3;
+      el("a3").textContent = t.a3;
 
-      renderActiveView();
+      renderResultAndRoute();
       renderHistory();
     }
 
-    function setSelectedImage(file) {
-      if (!file || !file.type.startsWith("image/")) return;
+    function setSelectedFile(file) {
+      if (!file) return;
       selectedFile = file;
       lastPrediction = null;
       overrideSelect.value = "auto";
+      el("predictBtn").disabled = false;
 
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -1282,109 +1605,142 @@
       };
       reader.readAsDataURL(file);
 
-      el("predictBtn").disabled = false;
-      el("overrideSub").textContent = TEXT[currentLang].overrideSubIdle;
-      renderActiveView();
+      vibrate(40);
+      renderResultAndRoute();
     }
 
-    function resetWorkspace() {
+    function resetAll() {
       stopCamera();
       selectedFile = null;
       lastPrediction = null;
-      predicting = false;
       overrideSelect.value = "auto";
       el("imageInput").value = "";
-
+      el("predictBtn").disabled = true;
       el("previewImg").src = "";
       el("previewImg").classList.add("hidden");
       el("previewPlaceholder").classList.remove("hidden");
-
-      el("predictBtn").disabled = true;
-      el("predictBtn").textContent = TEXT[currentLang].predictBtn;
-      el("overrideSub").textContent = TEXT[currentLang].overrideSubIdle;
-      renderActiveView();
+      renderResultAndRoute();
     }
 
-    async function runPrediction() {
+    async function predictImage() {
       if (!selectedFile || predicting) return;
       const t = TEXT[currentLang];
       predicting = true;
       el("predictBtn").disabled = true;
       el("predictBtn").textContent = t.predictingBtn;
+      vibrate(50);
 
       try {
-        const formData = new FormData();
-        formData.append("image", selectedFile);
+        const fd = new FormData();
+        fd.append("file", selectedFile);
 
-        const res = await fetch(API_URL, { method: "POST", body: formData });
+        const res = await fetch(API_URL, { method: "POST", body: fd });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Prediction failed");
 
-        const raw = String(data.type || data.label || data.prediction || "").toLowerCase();
-        lastPrediction = raw.includes("organic") ? "Organic" : "Recyclable";
+        const raw = String(data.prediction || data.label || data.class || "").toLowerCase();
+        lastPrediction = raw.includes("org") || raw.includes("عضو") ? "Organic" : "Recyclable";
         overrideSelect.value = "auto";
 
-        el("overrideSub").textContent =
-          t.overrideSubPrefix + (lastPrediction === "Recyclable" ? t.recyclableText : t.organicText);
-
-        sessionHistory.unshift({ name: selectedFile.name, category: lastPrediction });
+        const now = new Date().toLocaleTimeString(currentLang === "ar" ? "ar-SA" : "en-US", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        sessionHistory.unshift({ cls: lastPrediction, time: now });
         renderHistory();
-        renderActiveView();
-      } catch (_) {
+        renderResultAndRoute();
+
+        vibrate([80, 50, 80]);
+        const spoken = `${labelText(lastPrediction)}. ${el("routeText").textContent}`;
+        speakText(spoken);
+      } catch (err) {
+        vibrate([140, 60, 140]);
         el("routeText").textContent = t.serverError;
+        speakText(t.serverError);
       } finally {
         predicting = false;
         el("predictBtn").disabled = !selectedFile;
-        el("predictBtn").textContent = t.predictBtn;
+        el("predictBtn").textContent = TEXT[currentLang].predictBtn;
       }
     }
 
-    const dropzone = el("dropzone");
-    ["dragenter", "dragover"].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.add("dragover");
-      });
+    el("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLanguage();
     });
-    ["dragleave", "drop"].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove("dragover");
-      });
+
+    el("themeBtn").addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      el("themeBtn").setAttribute("aria-pressed", String(isDark));
+      el("themeBtn").textContent = isDark ? TEXT[currentLang].themeLight : TEXT[currentLang].themeDark;
     });
-    dropzone.addEventListener("drop", (e) => {
-      const file = e.dataTransfer?.files?.[0];
-      if (file) setSelectedImage(file);
+
+    el("fontBtn").addEventListener("click", () => {
+      fontLevel = (fontLevel + 1) % FONT_LEVELS.length;
+      applyFontLevel();
+      speakText(getCurrentSpokenSummary());
+    });
+
+    el("contrastBtn").addEventListener("click", () => {
+      extraContrast = !extraContrast;
+      document.body.classList.toggle("high-contrast", extraContrast);
+      el("contrastBtn").setAttribute("aria-pressed", String(extraContrast));
+    });
+
+    el("speakBtn").addEventListener("click", () => {
+      speakText(lastAnnouncement || getCurrentSpokenSummary());
+    });
+
+    el("voiceCmdBtn").addEventListener("click", startVoiceCommand);
+
+    el("dropzone").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        el("imageInput").click();
+      }
     });
 
     el("imageInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (file) setSelectedImage(file);
+      if (e.target.files && e.target.files[0]) {
+        setSelectedFile(e.target.files[0]);
+      }
+    });
+
+    el("dropzone").addEventListener("dragover", (e) => {
+      e.preventDefault();
+      el("dropzone").classList.add("dragover");
+    });
+
+    el("dropzone").addEventListener("dragleave", () => {
+      el("dropzone").classList.remove("dragover");
+    });
+
+    el("dropzone").addEventListener("drop", (e) => {
+      e.preventDefault();
+      el("dropzone").classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        setSelectedFile(e.dataTransfer.files[0]);
+      }
     });
 
     el("captureBtn").addEventListener("click", openCamera);
     el("snapBtn").addEventListener("click", snapPhoto);
     el("closeCamBtn").addEventListener("click", stopCamera);
-    el("predictBtn").addEventListener("click", runPrediction);
-    el("resetBtn").addEventListener("click", resetWorkspace);
-    overrideSelect.addEventListener("change", renderActiveView);
+    el("predictBtn").addEventListener("click", predictImage);
+    el("resetBtn").addEventListener("click", resetAll);
+    overrideSelect.addEventListener("change", () => {
+      renderResultAndRoute();
+      const active = effectiveLabel();
+      if (active) {
+        speakText(`${labelText(active)}. ${el("routeText").textContent}`);
+      }
+    });
 
     el("clearHistoryBtn").addEventListener("click", () => {
       sessionHistory.length = 0;
       renderHistory();
     });
 
-    el("langBtn").addEventListener("click", () => {
-      applyLang(currentLang === "ar" ? "en" : "ar");
-    });
-
-    el("themeBtn").addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      const isDark = document.body.classList.contains("dark");
-      el("themeBtn").textContent = isDark ? TEXT[currentLang].themeLight : TEXT[currentLang].themeDark;
-    });
-
-    applyLang("ar");
+    applyLanguage();
   </script>
 </body>
 </html>
