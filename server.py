@@ -33,6 +33,14 @@ def extract_features(im: Image.Image) -> np.ndarray:
     shape = hog(gray, orientations=9, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
     return np.concatenate([colour, shape]).astype(np.float32)
 
+@app.route("/", methods=["GET"])
+def home():
+    html_path = os.path.join(BASE_DIR, "index.html")
+    if os.path.exists(html_path):
+        with open(html_path, "r", encoding="utf-8") as f:
+            return f.read(), 200, {"Content-Type": "text/html; charset=utf-8"}
+    return "Wastify API is running", 200
+
 @app.route("/predict", methods=["POST"])
 def predict():
     file = request.files.get("image") or request.files.get("file")
