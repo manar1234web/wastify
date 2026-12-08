@@ -1089,6 +1089,7 @@
         q3: "ماذا أفعل إذا كان التصنيف غير دقيق؟",
         a3: "يمكنك تغيير التصنيف من القائمة لتحديث خطوات التعامل والنصائح فوراً حسب الفئة الصحيحة.",
         serverError: "تعذّر الاتصال بالسيرفر — تأكدي من أنه يعمل وجاهز.",
+        fileTooLarge: "حجم الملف أكبر من 10 ميجابايت.",
         missingVoiceEn: "English speech voice is not available on this browser or device."
       },
       en: {
@@ -1117,689 +1118,515 @@
         bannerTitle: "Together.. For a Cleaner Planet",
         bannerDesc: "Every item placed in the right bin gives our environment a second chance.",
         inputTitle: "Image Input",
-        inputSubtitle: "Upload or capture directly",
+        inputSubtitle: "Upload a photo or capture it directly",
         dropMain: "Drag an image here or click to upload",
-        dropHint: "PNG, JPG, WEBP • Up to 10MB",
+        dropHint: "PNG, JPG, WEBP • Up to 10 MB",
         orText: "OR",
         captureBtn: "📷 Capture Photo",
-        snapBtn: "Snap Photo",
+        snapBtn: "Snap Now",
         closeCamBtn: "Close",
-        camDenied: "Could not start camera — please allow camera permission.",
-        camNoDevice: "No camera device was found on this device.",
-        camNotReadable: "Camera is in use by another app or could not be read.",
+        camDenied: "Could not open camera — please allow camera permission.",
+        camNoDevice: "No camera device found on this device.",
+        camNotReadable: "Camera is in use by another app or unavailable.",
         predictBtn: "Classify Image",
         predictingBtn: "Classifying...",
-        resetBtn: "Analyze Another Image",
+        resetBtn: "Analyze Another",
         previewTitle: "Image Preview & Result",
-        previewSubtitle: "Verify the item clearly and see what to do next",
-        previewEmpty: "Image preview will appear here clearly",
-        resultCaption: "Detected Material Type",
+        previewSubtitle: "Check image clarity and see what to do next",
+        previewEmpty: "Your image preview will appear clearly here",
+        resultCaption: "Classified Material",
         recyclableText: "Recyclable",
         organicText: "Organic Waste",
-        overrideLabel: "Adjust Classification or Sorting Route",
-        overrideSubIdle: "Suggested Label: Auto",
-        overrideSubPrefix: "Suggested Label: ",
+        overrideLabel: "Adjust Classification or Sorting Method",
+        overrideSubIdle: "Suggested label: Auto",
+        overrideSubPrefix: "Suggested label: ",
         optAuto: "Auto (Model Prediction)",
         optRecyclable: "Recyclable",
         optOrganic: "Organic Waste",
-        routeTitle: "What Should You Do With It?",
-        routeDefault: "Upload or capture an image to see clear steps on how to handle it.",
-        routeSelected: "Image ready — click «Classify Image» to verify the type and next steps.",
-        routeRecyclable: "1. Empty any residue, rinse lightly, and let it dry. 2. Flatten containers to save space. 3. Put it in the recycling bin (or take electronics/batteries to dedicated drop-off points).",
-        routeOrganic: "1. Put food scraps, peels, and plant matter in the organic or compost bin. 2. Avoid non-compostable plastic bags. 3. Keep heavy oils or meat out of home compost to avoid odors.",
-        tipsTitle: "Tips For This Result Only",
-        tipsSubIdle: "Shown once a material type is determined",
-        tipsSubRecyclable: "Tips specific to Recyclable items only",
-        tipsSubOrganic: "Tips specific to Organic Waste only",
-        recyclableHint: "Plastic, paper & cardboard, metal, or clean glass",
-        organicHint: "Food scraps, fruit/veggie peels, and plant waste",
-        tipsIdle: ["Upload or capture an image to display sorting tips for this category only."],
+        routeTitle: "What should you do with this item?",
+        routeDefault: "Upload or capture a photo to see practical handling steps.",
+        routeSelected: "Image ready — click «Classify Image» to identify the type and handling steps.",
+        routeRecyclable: "1. Empty any residue, rinse with water, and let it dry. 2. Flatten containers to save space. 3. Place in the recycling bin (or drop off e-waste/batteries at designated centers).",
+        routeOrganic: "1. Place food scraps, peels, and plant waste in an organic or compost bin. 2. Do not wrap in non-biodegradable plastic bags. 3. Avoid heavy meats or oils in home compost to prevent odors.",
+        tipsTitle: "Sorting Tips for This Result",
+        tipsSubIdle: "Shown once the material type is identified",
+        tipsSubRecyclable: "Guidelines specific to recyclable materials only",
+        tipsSubOrganic: "Guidelines specific to organic waste only",
+        recyclableHint: "Clean plastic, paper & cardboard, metals, or glass",
+        organicHint: "Food scraps, fruit/vegetable peels, and plant matter",
+        tipsIdle: ["Upload or capture a photo to show sorting tips for this category only."],
         tipsRecyclable: [
-          "Make sure containers are free of liquids or food residue so they don't contaminate recycling.",
-          "Greasy or oil-soaked paper and cardboard should not go into standard recycling.",
+          "Make sure containers are free of liquids or food residue so they do not contaminate other recyclables.",
+          "Paper or cardboard stained with oil or grease should be excluded from standard recycling.",
           "Wrap broken glass safely before disposal to prevent injury."
         ],
         tipsOrganic: [
-          "Keep organic waste separate from plastic, metal, and glass from the start.",
-          "Chopping peels and scraps into smaller pieces speeds up decomposition.",
-          "Empty the organic bin regularly to keep the area fresh."
+          "Separate organic waste from plastics, metals, and glass right away.",
+          "Chopping peels and scraps into smaller pieces speeds up decomposition into compost.",
+          "Empty the organic bin regularly to keep the space clean."
         ],
         historyTitle: "Session Sorting Log",
-        historySub: "Items classified in this session",
+        historySub: "Items you sorted during this session",
         clearBtn: "Clear",
         historyEmptyTitle: "No items sorted yet",
-        historyEmptyDesc: "Upload or capture your first image to begin",
-        faqBadge: "Good to Know",
+        historyEmptyDesc: "Start by uploading or capturing your first photo",
+        faqBadge: "Helpful Info",
         faqTitle: "Frequently Asked Questions",
-        q1: "What waste categories can the app recognize?",
-        a1: "It classifies items into two main categories: Recyclable (plastic, paper, metal, glass) and Organic Waste (food scraps and organic matter).",
-        q2: "How is an image classified?",
-        a2: "The image is sent to the server where the trained model predicts the category and handling steps.",
-        q3: "What if the prediction looks inaccurate?",
-        a3: "Change the category in the dropdown to update handling steps and tips immediately.",
-        serverError: "Could not reach the server — make sure it is running.",
+        q1: "What types of waste can the app recognize?",
+        a1: "The app classifies materials into two main categories: Recyclable (such as plastic, paper, metals, and glass) and Organic waste (such as food scraps and plant materials).",
+        q2: "How is the image classified?",
+        a2: "The image is sent to the server where a trained model analyzes it and returns the category and handling steps.",
+        q3: "What if the classification is inaccurate?",
+        a3: "You can switch the category from the dropdown to immediately update handling steps and tips for the right bin.",
+        serverError: "Could not reach the server — please make sure it is running and ready.",
+        fileTooLarge: "File size exceeds 10 MB.",
         missingVoiceEn: "English speech voice is not available on this browser or device."
       }
     };
 
-    let currentLang = "ar";
-    let fontLevel = 0;
-    let extraContrast = false;
+    let lang = "ar";
+    let fontIdx = 0;
     let selectedFile = null;
-    let lastPrediction = null;
-    let predicting = false;
+    let predictedCategory = null;
     let cameraStream = null;
-    let lastAnnouncement = "";
+    let historyItems = [];
     let recognition = null;
     let isListening = false;
-    const sessionHistory = [];
 
-    const el = (id) => document.getElementById(id);
-    const overrideSelect = el("overrideSelect");
+    const $ = (id) => document.getElementById(id);
 
-    function vibrate(pattern) {
-      if (navigator.vibrate) {
-        navigator.vibrate(pattern);
+    function t(key) {
+      return TEXT[lang][key] ?? TEXT.ar[key] ?? "";
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === "Recyclable") return t("recyclableText");
+      if (cat === "Organic") return t("organicText");
+      return "—";
+    }
+
+    function getEffectiveCategory() {
+      const ov = $("overrideSelect").value;
+      if (ov === "Recyclable" || ov === "Organic") return ov;
+      return predictedCategory;
+    }
+
+    function speakText(msg) {
+      if (!msg || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(msg);
+      utter.lang = lang === "ar" ? "ar-SA" : "en-US";
+      const voices = window.speechSynthesis.getVoices();
+      if (lang === "en" && voices.length) {
+        const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        if (!enVoice) {
+          alert(t("missingVoiceEn"));
+          return;
+        }
+        utter.voice = enVoice;
+      } else if (voices.length) {
+        const arVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ar"));
+        if (arVoice) utter.voice = arVoice;
       }
+      window.speechSynthesis.speak(utter);
     }
 
     function applyFontLevel() {
-      const level = FONT_LEVELS[fontLevel];
-      document.documentElement.style.setProperty("--font-scale", level.scale);
-      el("fontBtn").textContent = currentLang === "ar" ? level.arLabel : level.enLabel;
-      el("fontBtn").setAttribute("aria-pressed", String(fontLevel > 0));
-    }
-
-    function pickBestVoice(voices, langPrefix) {
-      const langVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
-      if (!langVoices.length) return null;
-
-      const scoreVoice = (v) => {
-        const name = (v.name || "").toLowerCase();
-        let score = 0;
-        if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 40;
-        if (name.includes("google") || name.includes("microsoft") || name.includes("siri")) score += 25;
-        if (v.localService === false) score += 10;
-        return score;
-      };
-
-      return langVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
-    }
-
-    function speakText(text, saveForRepeat = true) {
-      if (!text) return;
-      if (saveForRepeat) {
-        lastAnnouncement = text;
-      }
-
-      if (!("speechSynthesis" in window)) return;
-
-      window.speechSynthesis.cancel();
-      const voices = window.speechSynthesis.getVoices();
-      const targetPrefix = currentLang === "ar" ? "ar" : "en";
-      const matchedVoice = pickBestVoice(voices, targetPrefix);
-
-      if (!matchedVoice && currentLang === "en") {
-        el("routeText").textContent = TEXT.en.missingVoiceEn;
-        return;
-      }
-
-      const chunks = text
-        .split(/([.!?؟،\n]+)/)
-        .reduce((acc, part, idx, arr) => {
-          if (idx % 2 === 0) {
-            const combined = (part + (arr[idx + 1] || "")).trim();
-            if (combined) acc.push(combined);
-          }
-          return acc;
-        }, []);
-
-      const queue = chunks.length ? chunks : [text.trim()];
-
-      queue.forEach((chunk) => {
-        const utterance = new SpeechSynthesisUtterance(chunk);
-        if (matchedVoice) {
-          utterance.voice = matchedVoice;
-          utterance.lang = matchedVoice.lang;
-        } else {
-          utterance.lang = currentLang === "ar" ? "ar-SA" : "en-US";
-        }
-        utterance.rate = 0.98;
-        utterance.pitch = 1.02;
-        window.speechSynthesis.speak(utterance);
-      });
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
-    }
-
-    function setListeningUI(active) {
-      isListening = active;
-      const t = TEXT[currentLang];
-      el("voiceCmdBtn").setAttribute("aria-pressed", String(active));
-      el("voiceCmdBtn").textContent = active ? t.voiceListeningBtn : t.voiceCmdBtn;
-    }
-
-    function stopVoiceRecognition() {
-      if (recognition) {
-        try {
-          recognition.onresult = null;
-          recognition.onerror = null;
-          recognition.onend = null;
-          recognition.stop();
-        } catch (_) {}
-      }
-      setListeningUI(false);
-    }
-
-    function handleVoiceCommand(transcript) {
-      const t = TEXT[currentLang];
-      const cmd = String(transcript || "").trim().toLowerCase();
-
-      if (!cmd) {
-        speakText(t.voiceUnrecognized, false);
-        return;
-      }
-
-      if (
-        cmd.includes("لقطة") ||
-        cmd.includes("لقطه") ||
-        cmd.includes("التقط الصورة") ||
-        cmd.includes("التقط اللقطة") ||
-        cmd.includes("خذي صورة") ||
-        cmd.includes("take photo") ||
-        cmd.includes("snap")
-      ) {
-        if (!cameraStream || el("cameraBox").classList.contains("hidden")) {
-          speakText(t.voiceCameraNotOpen, false);
-          return;
-        }
-        snapPhoto();
-        speakText(t.voicePhotoCaptured, false);
-        return;
-      }
-
-      if (
-        cmd.includes("صور") ||
-        cmd.includes("التقط") ||
-        cmd.includes("كاميرا") ||
-        cmd.includes("photo") ||
-        cmd.includes("capture") ||
-        cmd.includes("camera")
-      ) {
-        stopVoiceRecognition();
-        speakText(t.voiceOpeningCamera, false);
-        openCamera();
-        return;
-      }
-
-      if (
-        cmd.includes("صنف") ||
-        cmd.includes("تصنيف") ||
-        cmd.includes("حلل") ||
-        cmd.includes("classify") ||
-        cmd.includes("predict")
-      ) {
-        if (!selectedFile) {
-          speakText(t.voiceNoImageToPredict, false);
-          return;
-        }
-        speakText(t.voiceClassifyingStarted, false);
-        predictImage();
-        return;
-      }
-
-      if (
-        cmd.includes("جديد") ||
-        cmd.includes("إعادة") ||
-        cmd.includes("اعاده") ||
-        cmd.includes("صورة أخرى") ||
-        cmd.includes("صوره اخرى") ||
-        cmd.includes("reset") ||
-        cmd.includes("new")
-      ) {
-        resetAll();
-        speakText(t.voiceResetDone, false);
-        return;
-      }
-
-      if (
-        cmd.includes("اقرأ") ||
-        cmd.includes("اقرا") ||
-        cmd.includes("انطق") ||
-        cmd.includes("نتيجة") ||
-        cmd.includes("نتيجه") ||
-        cmd.includes("read") ||
-        cmd.includes("speak") ||
-        cmd.includes("result")
-      ) {
-        speakText(getCurrentSpokenSummary(), true);
-        return;
-      }
-
-      speakText(t.voiceUnrecognized, false);
-    }
-
-    function startVoiceCommand() {
-      const t = TEXT[currentLang];
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-      if (!SpeechRec) {
-        el("routeText").textContent = t.voiceUnsupported;
-        speakText(t.voiceUnsupported, false);
-        return;
-      }
-
-      if (isListening) {
-        stopVoiceRecognition();
-        return;
-      }
-
-      recognition = new SpeechRec();
-      recognition.lang = currentLang === "ar" ? "ar-SA" : "en-US";
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      recognition.onstart = () => {
-        setListeningUI(true);
-        vibrate(40);
-      };
-
-      recognition.onresult = (event) => {
-        const spoken = event.results?.[0]?.[0]?.transcript || "";
-        stopVoiceRecognition();
-        handleVoiceCommand(spoken);
-      };
-
-      recognition.onerror = () => {
-        stopVoiceRecognition();
-      };
-
-      recognition.onend = () => {
-        setListeningUI(false);
-      };
-
-      speakText(t.voicePromptSpoken, false);
-      recognition.start();
-    }
-
-    function labelText(cls) {
-      const t = TEXT[currentLang];
-      return cls === "Organic" ? t.organicText : t.recyclableText;
-    }
-
-    function effectiveLabel() {
-      const choice = overrideSelect.value;
-      if (choice === "Recyclable" || choice === "Organic") return choice;
-      return lastPrediction;
-    }
-
-    function getCurrentSpokenSummary() {
-      const active = effectiveLabel();
-      if (active) {
-        return `${labelText(active)}. ${el("routeText").textContent}`;
-      }
-      return `${el("heroTitle").textContent}. ${el("routeText").textContent}`;
-    }
-
-    function stopCamera() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach((tr) => tr.stop());
-        cameraStream = null;
-      }
-      el("cameraVideo").srcObject = null;
-      el("cameraBox").classList.add("hidden");
-      el("camMsg").classList.add("hidden");
-    }
-
-    function getCameraErrorMessage(err) {
-      const t = TEXT[currentLang];
-      if (!err) return t.camDenied;
-      if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
-        return t.camNoDevice;
-      }
-      if (err.name === "NotReadableError" || err.name === "TrackStartError") {
-        return t.camNotReadable;
-      }
-      return t.camDenied;
-    }
-
-    async function openCamera() {
-      stopVoiceRecognition();
-      const t = TEXT[currentLang];
-      el("cameraBox").classList.remove("hidden");
-      el("camMsg").classList.add("hidden");
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        el("camMsg").textContent = t.camDenied;
-        el("camMsg").classList.remove("hidden");
-        speakText(t.camDenied, false);
-        return;
-      }
-
-      try {
-        stopCamera();
-        el("cameraBox").classList.remove("hidden");
-        try {
-          cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: "environment" } },
-            audio: false
-          });
-        } catch (_) {
-          cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false
-          });
-        }
-        el("cameraVideo").srcObject = cameraStream;
-      } catch (err) {
-        const msg = getCameraErrorMessage(err);
-        el("camMsg").textContent = msg;
-        el("camMsg").classList.remove("hidden");
-        speakText(msg, false);
-      }
-    }
-
-    function snapPhoto() {
-      const video = el("cameraVideo");
-      if (!video.videoWidth || !video.videoHeight) return;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      canvas.getContext("2d").drawImage(video, 0, 0);
-
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
-        stopCamera();
-        setSelectedFile(file);
-      }, "image/jpeg", 0.92);
-    }
-
-    function renderGuides() {
-      const t = TEXT[currentLang];
-      const active = effectiveLabel();
-      const box = el("activeCategoryBox");
-      const list = el("tipsList");
-
-      if (!active) {
-        box.classList.add("hidden");
-        el("tipsSub").textContent = t.tipsSubIdle;
-        list.innerHTML = t.tipsIdle.map((item) => `<li>${item}</li>`).join("");
-        return;
-      }
-
-      box.classList.remove("hidden");
-      const isRecyclable = active === "Recyclable";
-      el("activeCategoryIcon").textContent = isRecyclable ? "♻️" : "🌱";
-      el("activeCategoryName").textContent = labelText(active);
-      el("activeCategoryHint").textContent = isRecyclable ? t.recyclableHint : t.organicHint;
-      el("tipsSub").textContent = isRecyclable ? t.tipsSubRecyclable : t.tipsSubOrganic;
-
-      const tips = isRecyclable ? t.tipsRecyclable : t.tipsOrganic;
-      list.innerHTML = tips.map((item) => `<li>${item}</li>`).join("");
-    }
-
-    function renderResultAndRoute() {
-      const t = TEXT[currentLang];
-      const strip = el("resultStrip");
-      const active = effectiveLabel();
-
-      if (!lastPrediction) {
-        el("overrideSub").textContent = t.overrideSubIdle;
-      } else {
-        el("overrideSub").textContent = t.overrideSubPrefix + labelText(lastPrediction);
-      }
-
-      if (!active) {
-        strip.classList.add("hidden");
-        strip.classList.remove("recyclable", "organic");
-        el("routeText").textContent = selectedFile ? t.routeSelected : t.routeDefault;
-        renderGuides();
-        return;
-      }
-
-      const isRecyclable = active === "Recyclable";
-      strip.classList.remove("hidden", "recyclable", "organic");
-      strip.classList.add(isRecyclable ? "recyclable" : "organic");
-      el("resultType").textContent = `${isRecyclable ? "♻️" : "🌱"} ${labelText(active)}`;
-      el("resultCode").textContent = overrideSelect.value === "auto" ? active : `${active} (Manual)`;
-      el("routeText").textContent = isRecyclable ? t.routeRecyclable : t.routeOrganic;
-
-      renderGuides();
+      const lvl = FONT_LEVELS[fontIdx];
+      document.documentElement.style.setProperty("--font-scale", lvl.scale);
+      $("fontBtn").textContent = lang === "ar" ? lvl.arLabel : lvl.enLabel;
+      $("fontBtn").setAttribute("aria-pressed", String(fontIdx > 0));
     }
 
     function renderHistory() {
-      const empty = el("historyEmpty");
-      const list = el("historyList");
-
-      if (!sessionHistory.length) {
-        empty.classList.remove("hidden");
-        list.classList.add("hidden");
-        list.innerHTML = "";
+      if (!historyItems.length) {
+        $("historyEmpty").classList.remove("hidden");
+        $("historyList").classList.add("hidden");
+        $("historyList").innerHTML = "";
         return;
       }
-
-      empty.classList.add("hidden");
-      list.classList.remove("hidden");
-      list.innerHTML = sessionHistory
-        .map((item) => {
-          const ico = item.cls === "Organic" ? "🌱" : "♻️";
-          return `<li><span>${ico} <strong>${labelText(item.cls)}</strong></span><span>${item.time}</span></li>`;
-        })
+      $("historyEmpty").classList.add("hidden");
+      $("historyList").classList.remove("hidden");
+      $("historyList").innerHTML = historyItems
+        .map(
+          (item) =>
+            `<li><span>${item.name}</span><span class="tag-pill">${getCategoryLabel(item.category)}</span></li>`
+        )
         .join("");
     }
 
+    function updateResultAndGuides() {
+      const eff = getEffectiveCategory();
+      const ov = $("overrideSelect").value;
+
+      if (predictedCategory) {
+        $("overrideSub").textContent = t("overrideSubPrefix") + getCategoryLabel(predictedCategory);
+      } else {
+        $("overrideSub").textContent = t("overrideSubIdle");
+      }
+
+      if (!eff) {
+        $("resultStrip").classList.add("hidden");
+        $("routeText").textContent = selectedFile ? t("routeSelected") : t("routeDefault");
+        $("tipsSub").textContent = t("tipsSubIdle");
+        $("activeCategoryBox").classList.add("hidden");
+        $("tipsList").innerHTML = t("tipsIdle").map((tip) => `<li>${tip}</li>`).join("");
+        return;
+      }
+
+      $("resultStrip").classList.remove("hidden");
+      $("resultStrip").classList.remove("recyclable", "organic");
+      $("resultStrip").classList.add(eff === "Recyclable" ? "recyclable" : "organic");
+      $("resultType").textContent = getCategoryLabel(eff);
+      $("resultCode").textContent = ov === "auto" ? (lang === "ar" ? "تلقائي" : "Auto") : (lang === "ar" ? "يدوي" : "Manual");
+
+      $("routeText").textContent = eff === "Recyclable" ? t("routeRecyclable") : t("routeOrganic");
+
+      $("activeCategoryBox").classList.remove("hidden");
+      if (eff === "Recyclable") {
+        $("tipsSub").textContent = t("tipsSubRecyclable");
+        $("activeCategoryIcon").textContent = "♻️";
+        $("activeCategoryName").textContent = t("recyclableText");
+        $("activeCategoryHint").textContent = t("recyclableHint");
+        $("tipsList").innerHTML = t("tipsRecyclable").map((tip) => `<li>${tip}</li>`).join("");
+      } else {
+        $("tipsSub").textContent = t("tipsSubOrganic");
+        $("activeCategoryIcon").textContent = "🌿";
+        $("activeCategoryName").textContent = t("organicText");
+        $("activeCategoryHint").textContent = t("organicHint");
+        $("tipsList").innerHTML = t("tipsOrganic").map((tip) => `<li>${tip}</li>`).join("");
+      }
+    }
+
     function applyLanguage() {
-      const t = TEXT[currentLang];
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-      el("langBtn").textContent = t.langBtn;
-      el("themeBtn").textContent = document.body.classList.contains("dark") ? t.themeLight : t.themeDark;
+      $("langBtn").textContent = t("langBtn");
+      $("themeBtn").textContent = document.body.classList.contains("dark") ? t("themeLight") : t("themeDark");
+      $("contrastBtn").textContent = t("contrastBtn");
+      $("speakBtn").textContent = t("speakBtn");
+      $("voiceCmdBtn").textContent = isListening ? t("voiceListeningBtn") : t("voiceCmdBtn");
+
+      $("navHome").textContent = t("navHome");
+      $("navGuides").textContent = t("navGuides");
+      $("navFaq").textContent = t("navFaq");
+
+      $("heroTitle").textContent = t("heroTitle");
+      $("heroSubtitle").textContent = t("heroSubtitle");
+      $("bannerTag").textContent = t("bannerTag");
+      $("bannerTitle").textContent = t("bannerTitle");
+      $("bannerDesc").textContent = t("bannerDesc");
+
+      $("inputTitle").textContent = t("inputTitle");
+      $("inputSubtitle").textContent = t("inputSubtitle");
+      $("dropMain").textContent = t("dropMain");
+      $("dropHint").textContent = t("dropHint");
+      $("orText").textContent = t("orText");
+      $("captureBtn").textContent = t("captureBtn");
+      $("snapBtn").textContent = t("snapBtn");
+      $("closeCamBtn").textContent = t("closeCamBtn");
+      $("predictBtn").textContent = $("predictBtn").dataset.loading === "1" ? t("predictingBtn") : t("predictBtn");
+      $("resetBtn").textContent = t("resetBtn");
+
+      $("previewTitle").textContent = t("previewTitle");
+      $("previewSubtitle").textContent = t("previewSubtitle");
+      $("previewEmpty").textContent = t("previewEmpty");
+
+      $("resultCaption").textContent = t("resultCaption");
+      $("overrideLabel").textContent = t("overrideLabel");
+      $("optAuto").textContent = t("optAuto");
+      $("optRecyclable").textContent = t("optRecyclable");
+      $("optOrganic").textContent = t("optOrganic");
+      $("routeTitle").textContent = t("routeTitle");
+
+      $("tipsTitle").textContent = t("tipsTitle");
+      $("historyTitle").textContent = t("historyTitle");
+      $("historySub").textContent = t("historySub");
+      $("clearHistoryBtn").textContent = t("clearBtn");
+      $("historyEmptyTitle").textContent = t("historyEmptyTitle");
+      $("historyEmptyDesc").textContent = t("historyEmptyDesc");
+
+      $("faqBadge").textContent = t("faqBadge");
+      $("faqTitle").textContent = t("faqTitle");
+      $("q1").textContent = t("q1");
+      $("a1").textContent = t("a1");
+      $("q2").textContent = t("q2");
+      $("a2").textContent = t("a2");
+      $("q3").textContent = t("q3");
+      $("a3").textContent = t("a3");
+
       applyFontLevel();
-      el("contrastBtn").textContent = t.contrastBtn;
-      el("speakBtn").textContent = t.speakBtn;
-      el("voiceCmdBtn").textContent = isListening ? t.voiceListeningBtn : t.voiceCmdBtn;
-
-      el("navHome").textContent = t.navHome;
-      el("navGuides").textContent = t.navGuides;
-      el("navFaq").textContent = t.navFaq;
-      el("heroTitle").textContent = t.heroTitle;
-      el("heroSubtitle").textContent = t.heroSubtitle;
-      el("bannerTag").textContent = t.bannerTag;
-      el("bannerTitle").textContent = t.bannerTitle;
-      el("bannerDesc").textContent = t.bannerDesc;
-      el("inputTitle").textContent = t.inputTitle;
-      el("inputSubtitle").textContent = t.inputSubtitle;
-      el("dropMain").textContent = t.dropMain;
-      el("dropHint").textContent = t.dropHint;
-      el("orText").textContent = t.orText;
-      el("captureBtn").textContent = t.captureBtn;
-      el("snapBtn").textContent = t.snapBtn;
-      el("closeCamBtn").textContent = t.closeCamBtn;
-      el("predictBtn").textContent = predicting ? t.predictingBtn : t.predictBtn;
-      el("resetBtn").textContent = t.resetBtn;
-      el("previewTitle").textContent = t.previewTitle;
-      el("previewSubtitle").textContent = t.previewSubtitle;
-      el("previewEmpty").textContent = t.previewEmpty;
-      el("resultCaption").textContent = t.resultCaption;
-      el("overrideLabel").textContent = t.overrideLabel;
-      el("optAuto").textContent = t.optAuto;
-      el("optRecyclable").textContent = t.optRecyclable;
-      el("optOrganic").textContent = t.optOrganic;
-      el("routeTitle").textContent = t.routeTitle;
-      el("tipsTitle").textContent = t.tipsTitle;
-      el("historyTitle").textContent = t.historyTitle;
-      el("historySub").textContent = t.historySub;
-      el("clearHistoryBtn").textContent = t.clearBtn;
-      el("historyEmptyTitle").textContent = t.historyEmptyTitle;
-      el("historyEmptyDesc").textContent = t.historyEmptyDesc;
-      el("faqBadge").textContent = t.faqBadge;
-      el("faqTitle").textContent = t.faqTitle;
-      el("q1").textContent = t.q1;
-      el("a1").textContent = t.a1;
-      el("q2").textContent = t.q2;
-      el("a2").textContent = t.a2;
-      el("q3").textContent = t.q3;
-      el("a3").textContent = t.a3;
-
-      renderResultAndRoute();
+      updateResultAndGuides();
       renderHistory();
     }
 
     function setSelectedFile(file) {
       if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        alert(t("fileTooLarge"));
+        return;
+      }
       selectedFile = file;
-      lastPrediction = null;
-      overrideSelect.value = "auto";
-      el("predictBtn").disabled = false;
+      predictedCategory = null;
+      $("overrideSelect").value = "auto";
+      $("predictBtn").disabled = false;
 
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        el("previewImg").src = e.target.result;
-        el("previewImg").classList.remove("hidden");
-        el("previewPlaceholder").classList.add("hidden");
-      };
-      reader.readAsDataURL(file);
-
-      vibrate(40);
-      renderResultAndRoute();
+      const url = URL.createObjectURL(file);
+      $("previewImg").src = url;
+      $("previewImg").classList.remove("hidden");
+      $("previewPlaceholder").classList.add("hidden");
+      updateResultAndGuides();
     }
 
-    function resetAll() {
-      stopCamera();
-      selectedFile = null;
-      lastPrediction = null;
-      overrideSelect.value = "auto";
-      el("imageInput").value = "";
-      el("predictBtn").disabled = true;
-      el("previewImg").src = "";
-      el("previewImg").classList.add("hidden");
-      el("previewPlaceholder").classList.remove("hidden");
-      renderResultAndRoute();
+    async function openCamera() {
+      $("camMsg").classList.add("hidden");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        $("camMsg").textContent = t("camNoDevice");
+        $("camMsg").classList.remove("hidden");
+        return false;
+      }
+      try {
+        closeCamera();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        $("cameraVideo").srcObject = cameraStream;
+        $("cameraBox").classList.remove("hidden");
+        return true;
+      } catch (err) {
+        let msg = t("camDenied");
+        if (err && err.name === "NotFoundError") msg = t("camNoDevice");
+        else if (err && err.name === "NotReadableError") msg = t("camNotReadable");
+        $("camMsg").textContent = msg;
+        $("camMsg").classList.remove("hidden");
+        $("cameraBox").classList.remove("hidden");
+        return false;
+      }
+    }
+
+    function closeCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((tr) => tr.stop());
+        cameraStream = null;
+      }
+      $("cameraVideo").srcObject = null;
+      $("cameraBox").classList.add("hidden");
+    }
+
+    function snapPhoto() {
+      const video = $("cameraVideo");
+      if (!cameraStream || !video.videoWidth) return false;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const file = new File([blob], `capture-${Date.now()}.jpg`, { type: "image/jpeg" });
+        setSelectedFile(file);
+        closeCamera();
+      }, "image/jpeg", 0.92);
+      return true;
     }
 
     async function predictImage() {
-      if (!selectedFile || predicting) return;
-      const t = TEXT[currentLang];
-      predicting = true;
-      el("predictBtn").disabled = true;
-      el("predictBtn").textContent = t.predictingBtn;
-      vibrate(50);
+      if (!selectedFile) {
+        speakText(t("voiceNoImageToPredict"));
+        return;
+      }
+      $("predictBtn").disabled = true;
+      $("predictBtn").dataset.loading = "1";
+      $("predictBtn").textContent = t("predictingBtn");
 
       try {
-        const fd = new FormData();
-        fd.append("image", selectedFile);
+        const formData = new FormData();
+        formData.append("file", selectedFile);
 
-        const res = await fetch(API_URL, { method: "POST", body: fd });
-        const data = await res.json();
-
-        const raw = String(data.type || data.prediction || data.label_en || data.label_ar || "").toLowerCase();
-        lastPrediction = raw.includes("org") || raw.includes("عضو") ? "Organic" : "Recyclable";
-        overrideSelect.value = "auto";
-
-        const now = new Date().toLocaleTimeString(currentLang === "ar" ? "ar-SA" : "en-US", {
-          hour: "2-digit",
-          minute: "2-digit"
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: formData
         });
-        sessionHistory.unshift({ cls: lastPrediction, time: now });
-        renderHistory();
-        renderResultAndRoute();
 
-        vibrate([80, 50, 80]);
-        const spoken = `${labelText(lastPrediction)}. ${el("routeText").textContent}`;
-        speakText(spoken, true);
-      } catch (err) {
-        vibrate([140, 60, 140]);
-        el("routeText").textContent = t.serverError;
-        speakText(t.serverError, false);
+        if (!res.ok) throw new Error("Server response error");
+        const data = await res.json();
+        const rawLabel = String(data.class || data.label || data.prediction || data.category || "").toLowerCase();
+        predictedCategory = rawLabel.includes("organic") ? "Organic" : "Recyclable";
+
+        historyItems.unshift({
+          name: selectedFile.name || (lang === "ar" ? "صورة" : "Image"),
+          category: predictedCategory
+        });
+        renderHistory();
+        updateResultAndGuides();
+      } catch (e) {
+        alert(t("serverError"));
       } finally {
-        predicting = false;
-        el("predictBtn").disabled = !selectedFile;
-        el("predictBtn").textContent = TEXT[currentLang].predictBtn;
+        $("predictBtn").dataset.loading = "0";
+        $("predictBtn").textContent = t("predictBtn");
+        $("predictBtn").disabled = !selectedFile;
       }
     }
 
-    el("langBtn").addEventListener("click", () => {
-      currentLang = currentLang === "ar" ? "en" : "ar";
+    function resetAll() {
+      closeCamera();
+      selectedFile = null;
+      predictedCategory = null;
+      $("imageInput").value = "";
+      $("overrideSelect").value = "auto";
+      $("predictBtn").disabled = true;
+      $("previewImg").src = "";
+      $("previewImg").classList.add("hidden");
+      $("previewPlaceholder").classList.remove("hidden");
+      updateResultAndGuides();
+    }
+
+    function getPageSummaryToSpeak() {
+      const eff = getEffectiveCategory();
+      const parts = [t("heroTitle"), t("heroSubtitle")];
+      if (eff) {
+        parts.push(`${t("resultCaption")}: ${getCategoryLabel(eff)}`);
+        parts.push($("routeText").textContent);
+      } else {
+        parts.push($("routeText").textContent);
+      }
+      return parts.join(". ");
+    }
+
+    async function handleVoiceCommand(transcript) {
+      const cmd = (transcript || "").trim().toLowerCase();
+      if (!cmd) return;
+
+      if (cmd.includes("صور") || cmd.includes("كاميرا") || cmd.includes("photo") || cmd.includes("camera")) {
+        speakText(t("voiceOpeningCamera"));
+        await openCamera();
+      } else if (cmd.includes("لقطة") || cmd.includes("التقط") || cmd.includes("snap") || cmd.includes("capture")) {
+        if (!cameraStream) {
+          speakText(t("voiceCameraNotOpen"));
+        } else {
+          snapPhoto();
+          speakText(t("voicePhotoCaptured"));
+        }
+      } else if (cmd.includes("صنف") || cmd.includes("تصنيف") || cmd.includes("classify") || cmd.includes("predict")) {
+        if (!selectedFile) {
+          speakText(t("voiceNoImageToPredict"));
+        } else {
+          speakText(t("voiceClassifyingStarted"));
+          await predictImage();
+        }
+      } else if (cmd.includes("اقرأ") || cmd.includes("نطق") || cmd.includes("read") || cmd.includes("speak")) {
+        speakText(getPageSummaryToSpeak());
+      } else if (cmd.includes("إعادة") || cmd.includes("اعادة") || cmd.includes("تصفير") || cmd.includes("reset")) {
+        resetAll();
+        speakText(t("voiceResetDone"));
+      } else {
+        speakText(t("voiceUnrecognized"));
+      }
+    }
+
+    function toggleVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert(t("voiceUnsupported"));
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = lang === "ar" ? "ar-SA" : "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        $("voiceCmdBtn").setAttribute("aria-pressed", "true");
+        $("voiceCmdBtn").textContent = t("voiceListeningBtn");
+        speakText(t("voicePromptSpoken"));
+      };
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0] && event.results[0][0] ? event.results[0][0].transcript : "";
+        handleVoiceCommand(spoken);
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        $("voiceCmdBtn").setAttribute("aria-pressed", "false");
+        $("voiceCmdBtn").textContent = t("voiceCmdBtn");
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        $("voiceCmdBtn").setAttribute("aria-pressed", "false");
+        $("voiceCmdBtn").textContent = t("voiceCmdBtn");
+      };
+
+      recognition.start();
+    }
+
+    $("langBtn").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
       applyLanguage();
     });
 
-    el("themeBtn").addEventListener("click", () => {
+    $("themeBtn").addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark");
-      el("themeBtn").setAttribute("aria-pressed", String(isDark));
-      el("themeBtn").textContent = isDark ? TEXT[currentLang].themeLight : TEXT[currentLang].themeDark;
+      $("themeBtn").setAttribute("aria-pressed", String(isDark));
+      $("themeBtn").textContent = isDark ? t("themeLight") : t("themeDark");
     });
 
-    el("fontBtn").addEventListener("click", () => {
-      fontLevel = (fontLevel + 1) % FONT_LEVELS.length;
+    $("fontBtn").addEventListener("click", () => {
+      fontIdx = (fontIdx + 1) % FONT_LEVELS.length;
       applyFontLevel();
-      speakText(getCurrentSpokenSummary(), true);
     });
 
-    el("contrastBtn").addEventListener("click", () => {
-      extraContrast = !extraContrast;
-      document.body.classList.toggle("high-contrast", extraContrast);
-      el("contrastBtn").setAttribute("aria-pressed", String(extraContrast));
+    $("contrastBtn").addEventListener("click", () => {
+      const hc = document.body.classList.toggle("high-contrast");
+      $("contrastBtn").setAttribute("aria-pressed", String(hc));
     });
 
-    el("speakBtn").addEventListener("click", () => {
-      stopVoiceRecognition();
-      speakText(getCurrentSpokenSummary(), true);
+    $("speakBtn").addEventListener("click", () => {
+      speakText(getPageSummaryToSpeak());
     });
 
-    el("voiceCmdBtn").addEventListener("click", startVoiceCommand);
+    $("voiceCmdBtn").addEventListener("click", toggleVoiceRecognition);
 
-    el("dropzone").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        el("imageInput").click();
-      }
+    $("imageInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) setSelectedFile(f);
     });
 
-    el("imageInput").addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) {
-        setSelectedFile(e.target.files[0]);
-      }
-    });
-
-    el("dropzone").addEventListener("dragover", (e) => {
+    $("dropzone").addEventListener("dragover", (e) => {
       e.preventDefault();
-      el("dropzone").classList.add("dragover");
+      $("dropzone").classList.add("dragover");
     });
 
-    el("dropzone").addEventListener("dragleave", () => {
-      el("dropzone").classList.remove("dragover");
+    $("dropzone").addEventListener("dragleave", () => {
+      $("dropzone").classList.remove("dragover");
     });
 
-    el("dropzone").addEventListener("drop", (e) => {
+    $("dropzone").addEventListener("drop", (e) => {
       e.preventDefault();
-      el("dropzone").classList.remove("dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        setSelectedFile(e.dataTransfer.files[0]);
-      }
+      $("dropzone").classList.remove("dragover");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) setSelectedFile(f);
     });
 
-    el("captureBtn").addEventListener("click", openCamera);
-    el("snapBtn").addEventListener("click", snapPhoto);
-    el("closeCamBtn").addEventListener("click", stopCamera);
-    el("predictBtn").addEventListener("click", predictImage);
-    el("resetBtn").addEventListener("click", resetAll);
-    overrideSelect.addEventListener("change", () => {
-      renderResultAndRoute();
-      const active = effectiveLabel();
-      if (active) {
-        speakText(`${labelText(active)}. ${el("routeText").textContent}`, true);
-      }
-    });
+    $("captureBtn").addEventListener("click", openCamera);
+    $("snapBtn").addEventListener("click", snapPhoto);
+    $("closeCamBtn").addEventListener("click", closeCamera);
+    $("predictBtn").addEventListener("click", predictImage);
+    $("resetBtn").addEventListener("click", resetAll);
+    $("overrideSelect").addEventListener("change", updateResultAndGuides);
 
-    el("clearHistoryBtn").addEventListener("click", () => {
-      sessionHistory.length = 0;
+    $("clearHistoryBtn").addEventListener("click", () => {
+      historyItems = [];
       renderHistory();
     });
 
