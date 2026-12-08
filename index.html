@@ -1632,12 +1632,12 @@
 
       try {
         const fd = new FormData();
-        fd.append("file", selectedFile);
+        fd.append("image", selectedFile);
 
         const res = await fetch(API_URL, { method: "POST", body: fd });
         const data = await res.json();
 
-        const raw = String(data.prediction || data.label || data.class || "").toLowerCase();
+        const raw = String(data.type || data.prediction || data.label_en || data.label_ar || "").toLowerCase();
         lastPrediction = raw.includes("org") || raw.includes("عضو") ? "Organic" : "Recyclable";
         overrideSelect.value = "auto";
 
