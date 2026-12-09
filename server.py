@@ -1,100 +1,97 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-from PIL import Image, ImageOps
-import numpy as np
-from skimage.feature import hog
-import joblib
+"""Wastify API: Flask backend (deployable file; the notebook version cannot run on Render)."""
 import os
+import numpy as np
+import joblib
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+from PIL import Image, ImageOps, UnidentifiedImageError
+from skimage.feature import hog
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UNCERTAIN_BAND = 0.15              # score within 0.5 +/- 0.15 -> "uncertain"
+
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024        # matches the "10 MB" in the UI
 CORS(app)
 
-RECYCLABLE_THRESHOLD = float(os.environ.get("RECYCLABLE_THRESHOLD", "0.85"))
-INVERT_PRED = os.environ.get("INVERT_PRED", "0") == "1"
 
 def load_model():
-    preferred = os.environ.get("MODEL_FILE", "tree_model.joblib")
-    candidates = [preferred, "tree_model.joblib", "svm_model.joblib"]
-    seen = set()
-    for fname in candidates:
-        if not fname or fname in seen:
-            continue
-        seen.add(fname)
+    for fname in ["svm_model.joblib", "tree_model.joblib"]:
         fpath = os.path.join(BASE_DIR, fname)
         if os.path.exists(fpath):
             return joblib.load(fpath), fname
     return None, None
 
+
 model, model_name = load_model()
-print("النموذج المحمّل:", model_name)
+print("Loaded model:", model_name)
+
 
 def extract_features(im: Image.Image) -> np.ndarray:
-    im = ImageOps.exif_transpose(im)
+    """Identical to the training notebook: 34 HSV-histogram + 324 HOG = 358 features."""
     rgb = im.convert("RGB").resize((128, 128))
     hsv = np.asarray(rgb.convert("HSV"), dtype=np.float32)
     gray = np.asarray(rgb.convert("L").resize((64, 64)), dtype=np.float32) / 255.0
-
     h = np.histogram(hsv[..., 0], bins=18, range=(0, 256))[0]
     s = np.histogram(hsv[..., 1], bins=8, range=(0, 256))[0]
     v = np.histogram(hsv[..., 2], bins=8, range=(0, 256))[0]
     colour = np.concatenate([h, s, v]) / (128.0 * 128.0)
-
     shape = hog(gray, orientations=9, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
     return np.concatenate([colour, shape]).astype(np.float32)
 
+
+def recyclable_score(m, x):
+    """Approximate P(Recyclable). SVM: sigmoid of the distance to the boundary (not a calibrated probability)."""
+    if hasattr(m, "decision_function"):
+        return float(1 / (1 + np.exp(-2 * float(m.decision_function(x)[0]))))
+    return float(m.predict_proba(x)[0, 1])
+
+
+@app.errorhandler(413)
+def too_large(_):
+    return jsonify({"error": "Image too large (max 10 MB)"}), 413
+
+
 @app.route("/", methods=["GET"])
 def home():
-    html_path = os.path.join(BASE_DIR, "index.html")
-    if os.path.exists(html_path):
-        with open(html_path, "r", encoding="utf-8") as f:
-            return f.read(), 200, {"Content-Type": "text/html; charset=utf-8"}
+    if os.path.exists(os.path.join(BASE_DIR, "index.html")):
+        return send_from_directory(BASE_DIR, "index.html")
     return "Wastify API is running", 200
+
+
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"ok": model is not None, "model": model_name})
+
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    file = request.files.get("image") or request.files.get("file")
+    file = request.files.get("image") or request.files.get("file")     # the web page sends "file"
     if file is None:
         return jsonify({"error": "No image received"}), 400
     if model is None:
         return jsonify({"error": "Model file (.joblib) not found"}), 500
+    try:
+        with Image.open(file.stream) as im:
+            im = ImageOps.exif_transpose(im)        # phone photos can be stored rotated
+            feats = extract_features(im).reshape(1, -1)
+    except (UnidentifiedImageError, OSError, ValueError):
+        return jsonify({"error": "File is not a valid image"}), 400
 
-    with Image.open(file.stream) as im:
-        feats = extract_features(im).reshape(1, -1)
-
-    raw_pred = int(model.predict(feats)[0])
-    recyclable_prob = None
-
-    if hasattr(model, "predict_proba"):
-        probs = model.predict_proba(feats)[0]
-        classes = list(getattr(model, "classes_", [0, 1]))
-        if 1 in classes:
-            recyclable_prob = float(probs[classes.index(1)])
-            pred = 1 if recyclable_prob >= RECYCLABLE_THRESHOLD else 0
-        else:
-            pred = raw_pred
-    else:
-        pred = raw_pred
-
-    if INVERT_PRED:
-        pred = 1 - pred
-
+    pred = int(model.predict(feats)[0])
+    p = recyclable_score(model, feats)
     is_recyclable = (pred == 1)
-    print(f"[predict] model={model_name} | raw={raw_pred} | prob_1={recyclable_prob} | final={pred} | type={'Recyclable' if is_recyclable else 'Organic'}")
-
     return jsonify({
         "model": model_name,
         "pred": pred,
-        "raw_pred": raw_pred,
-        "prob_recyclable": recyclable_prob,
         "type": "Recyclable" if is_recyclable else "Organic",
         "label_ar": "قابل لإعادة التدوير" if is_recyclable else "نفايات عضوية",
         "label_en": "Recyclable" if is_recyclable else "Organic Waste",
+        "score": round(p, 3),                       # P(Recyclable), usable for a chart
+        "confidence": round(max(p, 1 - p), 3),
+        "uncertain": abs(p - 0.5) < UNCERTAIN_BAND,
     })
 
+
 if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000)),
-        debug=False
-    )
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
