@@ -10,7 +10,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
 CORS(app)
 
-RECYCLABLE_THRESHOLD = float(os.environ.get("RECYCLABLE_THRESHOLD", "0.65"))
+RECYCLABLE_THRESHOLD = float(os.environ.get("RECYCLABLE_THRESHOLD", "0.85"))
+INVERT_PRED = os.environ.get("INVERT_PRED", "0") == "1"
 
 def load_model():
     preferred = os.environ.get("MODEL_FILE", "tree_model.joblib")
@@ -61,7 +62,9 @@ def predict():
     with Image.open(file.stream) as im:
         feats = extract_features(im).reshape(1, -1)
 
+    raw_pred = int(model.predict(feats)[0])
     recyclable_prob = None
+
     if hasattr(model, "predict_proba"):
         probs = model.predict_proba(feats)[0]
         classes = list(getattr(model, "classes_", [0, 1]))
@@ -69,16 +72,20 @@ def predict():
             recyclable_prob = float(probs[classes.index(1)])
             pred = 1 if recyclable_prob >= RECYCLABLE_THRESHOLD else 0
         else:
-            pred = int(model.predict(feats)[0])
+            pred = raw_pred
     else:
-        pred = int(model.predict(feats)[0])
+        pred = raw_pred
+
+    if INVERT_PRED:
+        pred = 1 - pred
 
     is_recyclable = (pred == 1)
-    print(f"[predict] model={model_name} | prob_1={recyclable_prob} | pred={pred} | type={'Recyclable' if is_recyclable else 'Organic'}")
+    print(f"[predict] model={model_name} | raw={raw_pred} | prob_1={recyclable_prob} | final={pred} | type={'Recyclable' if is_recyclable else 'Organic'}")
 
     return jsonify({
         "model": model_name,
         "pred": pred,
+        "raw_pred": raw_pred,
         "prob_recyclable": recyclable_prob,
         "type": "Recyclable" if is_recyclable else "Organic",
         "label_ar": "قابل لإعادة التدوير" if is_recyclable else "نفايات عضوية",
