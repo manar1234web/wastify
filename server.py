@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from PIL import Image
+from PIL import Image, ImageOps
 import numpy as np
 from skimage.feature import hog
 import joblib
@@ -10,8 +10,16 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
 CORS(app)
 
+RECYCLABLE_THRESHOLD = float(os.environ.get("RECYCLABLE_THRESHOLD", "0.65"))
+
 def load_model():
-    for fname in ["svm_model.joblib", "tree_model.joblib"]:
+    preferred = os.environ.get("MODEL_FILE", "tree_model.joblib")
+    candidates = [preferred, "tree_model.joblib", "svm_model.joblib"]
+    seen = set()
+    for fname in candidates:
+        if not fname or fname in seen:
+            continue
+        seen.add(fname)
         fpath = os.path.join(BASE_DIR, fname)
         if os.path.exists(fpath):
             return joblib.load(fpath), fname
@@ -21,6 +29,7 @@ model, model_name = load_model()
 print("النموذج المحمّل:", model_name)
 
 def extract_features(im: Image.Image) -> np.ndarray:
+    im = ImageOps.exif_transpose(im)
     rgb = im.convert("RGB").resize((128, 128))
     hsv = np.asarray(rgb.convert("HSV"), dtype=np.float32)
     gray = np.asarray(rgb.convert("L").resize((64, 64)), dtype=np.float32) / 255.0
@@ -52,12 +61,25 @@ def predict():
     with Image.open(file.stream) as im:
         feats = extract_features(im).reshape(1, -1)
 
-    pred = int(model.predict(feats)[0])
+    recyclable_prob = None
+    if hasattr(model, "predict_proba"):
+        probs = model.predict_proba(feats)[0]
+        classes = list(getattr(model, "classes_", [0, 1]))
+        if 1 in classes:
+            recyclable_prob = float(probs[classes.index(1)])
+            pred = 1 if recyclable_prob >= RECYCLABLE_THRESHOLD else 0
+        else:
+            pred = int(model.predict(feats)[0])
+    else:
+        pred = int(model.predict(feats)[0])
+
     is_recyclable = (pred == 1)
+    print(f"[predict] model={model_name} | prob_1={recyclable_prob} | pred={pred} | type={'Recyclable' if is_recyclable else 'Organic'}")
 
     return jsonify({
         "model": model_name,
         "pred": pred,
+        "prob_recyclable": recyclable_prob,
         "type": "Recyclable" if is_recyclable else "Organic",
         "label_ar": "قابل لإعادة التدوير" if is_recyclable else "نفايات عضوية",
         "label_en": "Recyclable" if is_recyclable else "Organic Waste",
