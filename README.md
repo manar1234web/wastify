@@ -8,7 +8,7 @@ Wastify is a full-stack machine learning web application designed to classify wa
 * **Automated Waste Classification:** Classifies waste categories such as organic (`O`) and recyclable (`R`) items using machine learning models.
 * **Feature Extraction Pipeline:** Combines **HOG (Histogram of Oriented Gradients)** descriptors from `skimage` with **HSV color histograms** to capture both shape/texture and color characteristics.
 * **Model Evaluation & Comparison:** Evaluates and compares classifiers including **SVM** and **Decision Tree** alongside training/validation curves and confusion matrices.
-* **Bilingual & Accessibility Controls:** Supports Arabic and English switching, light and dark modes, text/contrast options, and voice/speech controls.
+* **Bilingual & Accessibility Controls:** Built with user accessibility in mind, offering Arabic and English switching, light and dark modes, text size controls (`A Normal`), high contrast (`Extra Contrast`), and speech/voice features (`Speak` and `Voice`) to suit diverse user needs.
 
 ---
 
@@ -36,19 +36,22 @@ Dark-mode landing view in English (`Know Where It Belongs`) with a `Light Mode` 
 ![Wastify Home English Dark](web12.png)
 
 ### Home Hero View — Arabic (Light Mode)
-Light-mode landing view localized in Arabic (`اعرف مكانها الصحيح`) with navigation (`الرئيسية`, `طريقة الفرز والنصائح`, `الأسئلة الشائعة`), `English` switch, and accessibility/voice controls.
+Light-mode landing view localized in Arabic (`اعرف مكانها الصحيح`) with navigation links (`Home`, `Sorting & Tips`, `FAQ` in Arabic), `English` switch, and accessibility/voice controls.
 
 ![Wastify Home Arabic Light](web10.png)
 
+### Navigation & Accessibility Toolbar — Arabic (Light Mode)
+Highlights the top navigation bar and user accessibility controls (`English`, `Dark Mode`, `A Normal`, `Extra Contrast`, `Speak`, and `Voice` in Arabic) tailored to different user needs and preferences.
+
+![Wastify Accessibility Toolbar Arabic Light](Screenshot%202026-12-10%20233459.png)
+
 ### Home Hero View — Arabic (Dark Mode)
-Dark-mode landing views localized in Arabic (`اعرف مكانها الصحيح`) with `English` switch, theme toggle, and accessibility/voice controls.
+Dark-mode landing view localized in Arabic (`اعرف مكانها الصحيح`) with `English` switch, theme toggle, and accessibility/voice controls.
 
 ![Wastify Home Arabic Dark](web13.png)
 
-![Wastify Home Arabic Dark Variant](web13_2.png)
-
 ### Classification Workspace — Arabic (Light Mode)
-Allows uploading or capturing an image (`PNG, JPG, WEBP` up to 10MB), previewing the image, choosing classification/sorting mode (`تلقائي حسب النموذج`), and viewing handling steps.
+Allows uploading or capturing an image (`PNG, JPG, WEBP` up to 10MB), previewing the image, selecting the classification/sorting mode (`Auto by Model` in Arabic), and viewing handling steps.
 
 ![Wastify Classification Light Arabic](web2.jpg)
 
@@ -58,12 +61,12 @@ Dark-mode version of the Arabic image upload, live preview, classification selec
 ![Wastify Classification Dark Arabic](web4.jpg)
 
 ### Session Sorting Log, Category Tips & FAQ — Arabic (Light Mode)
-Displays session sorting log (`سجل فرز الجلسة`), category-specific sorting tips (`نصائح الفرز الخاصة بالنتيجة`), and the `الأسئلة الشائعة` section in light mode.
+Displays the session sorting log (`Session Sorting Log` in Arabic), category-specific sorting tips (`Result Sorting Tips` in Arabic), and the `FAQ` section in light mode.
 
 ![Wastify Session Log, Tips and FAQ Light Arabic](wep%201.jpg)
 
 ### Session Sorting Log & Category Tips — Arabic (Dark Mode)
-Displays items sorted during the current session (`سجل فرز الجلسة`) with a `مسح` option alongside category-specific sorting tips (`نصائح الفرز الخاصة بالنتيجة`) in dark mode.
+Displays items sorted during the current session (`Session Sorting Log` with a `Clear` option in Arabic) alongside category-specific sorting tips in dark mode.
 
 ![Wastify Session Log and Tips Arabic](web5.jpg)
 
@@ -78,12 +81,12 @@ English view of `Tips For This Result Only` and `Session Sorting Log` with a `Cl
 ![Wastify Session Log and Tips English](web8.jpg)
 
 ### FAQ Section — Arabic (Light Mode)
-Light-mode frequently asked questions (`الأسئلة الشائعة`) covering supported waste categories, server classification via `server.py`, and manual classification adjustment.
+Light-mode frequently asked questions (`FAQ` in Arabic) covering supported waste categories, server classification via `server.py`, and manual classification adjustment.
 
 ![Wastify FAQ Light Arabic](web1.1.jpg)
 
 ### FAQ Section — Arabic (Dark Mode)
-Dark-mode FAQ view (`الأسئلة الشائعة`) answering common questions about waste categories, image classification, and correcting predictions.
+Dark-mode FAQ view (`FAQ` in Arabic) answering common questions about waste categories, image classification, and correcting predictions.
 
 ![Wastify FAQ Dark Arabic](web6.jpg)
 
@@ -124,7 +127,6 @@ Compares test-set performance across `Accuracy`, `Precision`, `Recall`, and `F1`
 </details>
 
 ---
-
 
 ## Team Members
 * **Abrar Ibrahim**
